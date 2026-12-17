@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+    <title>Goriber PC Tools · Windows Optimization Suite</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ─── ROOT ─── */
+        :root {
+            --bg-deep: #05080f;
+            --bg-card: #0b0f1a;
+            --bg-elevated: #111827;
+            --bg-code: #080c16;
+            --accent: #6b3ff5;
+            --accent-bright: #8b5fff;
+            --accent-glow: rgba(107, 63, 245, 0.35);
+            --accent-subtle: rgba(107, 63, 245, 0.12);
+            --text: #e8ecf4;
+            --text-secondary: #a5b3d4;
+            --text-muted: #6b7a9e;
+            --warning: #e8a030;
+            --warning-bg: rgba(232, 160, 48, 0.10);
+            --danger: #e05555;
+            --danger-bg: rgba(224, 85, 85, 0.10);
+            --success: #3cb878;
+            --success-bg: rgba(60, 184, 120, 0.10);
+            --border: rgba(255, 255, 255, 0.07);
+            --border-strong: rgba(255, 255, 255, 0.12);
+            --radius-sm: 0.75rem;
+            --radius: 1.25rem;
+            --radius-lg: 1.75rem;
+            --shadow-card: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+            --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #05080f;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site-header {
+            width: 100%;
+            max-width: 920px;
+            padding: 1.2rem 1rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 0 0 var(--radius) var(--radius);
+            margin-bottom: 1rem;
+        }
+        .site-header .logo {
+            max-height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 850px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── SECTION CARDS ─── */
+        .section-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem;
+        }
+        .section-inner {
+            padding: 2rem 2rem 1.5rem;
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--accent-bright);
+            letter-spacing: -0.02em;
+            margin-bottom: 1.2rem;
+        }
+        .section-title i {
+            font-size: 1.4rem;
+        }
+
+        @media (max-width:600px) {
+            .section-inner { padding: 1.4rem 1.2rem; }
+            .section-title { font-size: 1.2rem; }
+        }
+
+        /* ─── BUTTONS ─── */
+        .btn-dl {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        .btn-dl:hover {
+            background: #7c52ff;
+            box-shadow: 0 6px 22px var(--accent-glow);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: transparent;
+            border: 1.5px solid var(--border-strong);
+            color: var(--text);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.78rem;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--accent-subtle);
+            color: #fff;
+        }
+
+        /* ─── GREEN BUTTON (TaraTari Tools) ─── */
+        .btn-green {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--success);
+            color: #000;
+            border: none;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+        }
+        .btn-green:hover {
+            background: #2ea86a;
+            color: #000;
+            box-shadow: 0 6px 22px rgba(60, 184, 120, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* ─── COMMANDS ─── */
+        .commands-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+        .command-card {
+            background: var(--bg-elevated);
+            border-radius: var(--radius);
+            padding: 1rem 1.2rem;
+            border: 1px solid var(--border-strong);
+            transition: var(--transition);
+        }
+        .command-card:hover {
+            border-color: var(--accent);
+        }
+        .command-card .cmd-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.4rem;
+        }
+        .command-card .cmd-header i {
+            color: var(--accent-bright);
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+        .command-card .cmd-header h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        .command-card .cmd-code {
+            background: var(--bg-code);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 0.4rem 0.8rem;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.75rem;
+            color: #c7d2fe;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.3rem;
+        }
+        .command-card .cmd-code code {
+            word-break: break-all;
+            flex: 1;
+            min-width: 140px;
+        }
+        .btn-copy-sm {
+            flex-shrink: 0;
+            background: #1e2640;
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.65rem;
+            font-weight: 600;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+            border: none;
+        }
+        .btn-copy-sm:hover {
+            background: #2c3655;
+            color: #fff;
+        }
+        .btn-copy-sm.copied {
+            background: var(--success);
+            color: #fff;
+            pointer-events: none;
+        }
+
+        /* ─── OFFICE ─── */
+        .office-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        .office-card {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.2rem 1rem;
+            transition: var(--transition);
+        }
+        .office-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px -8px rgba(107, 63, 245, 0.15);
+        }
+        .office-card .office-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.6rem;
+        }
+        .office-card .office-header img {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            object-fit: contain;
+            background: #1a1f30;
+            padding: 4px;
+        }
+        .office-card .office-header h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .office-card .office-header .badge {
+            font-size: 0.6rem;
+            background: var(--accent-subtle);
+            color: var(--accent-bright);
+            padding: 0.15rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .office-card .office-header .badge.gold {
+            background: rgba(232, 160, 48, 0.2);
+            color: var(--warning);
+        }
+        .office-card .office-header .badge.green {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        .office-card .office-body {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .office-card .office-body i {
+            color: var(--text-muted);
+            width: 14px;
+        }
+        .office-card .office-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.4rem;
+        }
+        .office-card .office-actions .btn-dl,
+        .office-card .office-actions .btn-outline {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.9rem;
+        }
+
+        /* ─── EXTERNAL LINKS ROW ─── */
+        .external-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .external-links .btn-dl {
+            padding: 0.65rem 1.5rem;
+            font-size: 0.82rem;
+        }
+
+        .site-footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            padding-bottom: 1rem;
+        }
+        .site-footer a {
+            color: var(--accent-bright);
+            text-decoration: none;
+        }
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width:600px) {
+            .section-inner {
+                padding: 1.2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <img
+        class="logo"
+        src="https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/goribercrackslogo.png"
+        alt="Goriber Cracks Logo"
+        />
+    </header>
+
+    <div class="wrapper">
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- SECTION: GORIBER PC TOOLS                -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-card">
+            <div class="section-inner">
+                <div class="section-title">
+                    <i class="fas fa-terminal"></i> Goriber PC Tools
+                </div>
+                <div class="commands-grid">
+                    <div class="command-card">
+                        <div class="cmd-header">
+                            <i class="fas fa-power-off"></i>
+                            <h4>Windows Activation</h4>
+                        </div>
+                        <div class="cmd-code">
+                            <code>irm https://get.activated.win | iex</code>
+                            <button class="btn-copy-sm" data-copy-text='irm https://get.activated.win | iex'>Copy</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TaraTari Tools button and note -->
+                <div style="margin-top: 1.5rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+                    <a href="https://tarataritools.github.io/optimize" target="_blank" class="btn-green">
+                        TaraTari Tools &gt;
+                    </a>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary); margin: 0;">
+                        You can get legit optimization tools from here
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- SECTION: OFFICE SUITE                    -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="section-card">
+            <div class="section-inner">
+                <div class="section-title">
+                    <i class="fas fa-gem"></i> Office Suite
+                </div>
+                <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:1.2rem;">
+                    All download links available instantly — no installation required
+                </p>
+                <div class="office-grid">
+                    <div class="office-card" style="border-color:var(--success);">
+                        <div class="office-header">
+                            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/onlyoffice.png" alt="OnlyOffice" />
+                            <h4>OnlyOffice <span class="badge green">Goriber Choice</span></h4>
+                        </div>
+                        <div class="office-body">
+                            <span><i class="fas fa-check"></i> Free</span>
+                            <span><i class="fas fa-check"></i> No activation</span>
+                            <span><i class="fas fa-check"></i> Highly recommended</span>
+                        </div>
+                        <div class="office-actions">
+                            <a href="https://www.onlyoffice.com/download-desktop" target="_blank" class="btn-dl">
+                                <i class="fas fa-download"></i> Download OnlyOffice
+                            </a>
+                        </div>
+                    </div>
+                    <div class="office-card">
+                        <div class="office-header">
+                            <img src="https://i.pinimg.com/originals/81/ad/ba/81adba43246071066b301111161db9fd.png" alt="Office" />
+                            <h4>MS Office 365 <span class="badge">Full</span></h4>
+                        </div>
+                        <div class="office-body">
+                            <span><i class="fas fa-check"></i> Access</span>
+                            <span><i class="fas fa-check"></i> Excel</span>
+                            <span><i class="fas fa-check"></i> Lync</span>
+                            <span><i class="fas fa-check"></i> OneNote</span>
+                            <span><i class="fas fa-check"></i> Outlook</span>
+                            <span><i class="fas fa-check"></i> PowerPoint</span>
+                            <span><i class="fas fa-check"></i> Publisher</span>
+                            <span><i class="fas fa-check"></i> Word</span>
+                            <span><i class="fas fa-check"></i> OneDrive</span>
+                        </div>
+                        <div class="office-actions">
+                            <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&amp;platform=x64&amp;language=en-us&amp;version=O16GA" target="_blank" class="btn-dl"><i class="fas fa-download"></i> x64</a>
+                            <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&amp;platform=x86&amp;language=en-us&amp;version=O16GA" target="_blank" class="btn-dl"><i class="fas fa-download"></i> x86</a>
+                            <a href="https://officecdn.microsoft.com/db/492350f6-3a01-4f97-b9c0-c7c6ddf67d60/media/en-us/O365ProPlusRetail.img" target="_blank" class="btn-outline"><i class="fas fa-hdd"></i> Offline (5GB)</a>
+                        </div>
+                    </div>
+                    <div class="office-card">
+                        <div class="office-header">
+                            <img src="https://i.pinimg.com/originals/81/ad/ba/81adba43246071066b301111161db9fd.png" alt="Office" />
+                            <h4>MS Office 365 <span class="badge gold">Standard</span></h4>
+                        </div>
+                        <div class="office-body">
+                            <span><i class="fas fa-check"></i> Excel</span>
+                            <span><i class="fas fa-check"></i> OneNote</span>
+                            <span><i class="fas fa-check"></i> PowerPoint</span>
+                            <span><i class="fas fa-check"></i> Word</span>
+                            <span><i class="fas fa-check"></i> OneDrive</span>
+                        </div>
+                        <div class="office-actions">
+                            <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&amp;platform=x64&amp;language=en-us&amp;version=O16GA" target="_blank" class="btn-dl"><i class="fas fa-download"></i> x64</a>
+                            <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=O365ProPlusRetail&amp;platform=x86&amp;language=en-us&amp;version=O16GA" target="_blank" class="btn-dl"><i class="fas fa-download"></i> x86</a>
+                        </div>
+                    </div>
+                    <div class="office-card">
+                        <div class="office-header">
+                            <img src="https://i.pinimg.com/originals/81/ad/ba/81adba43246071066b301111161db9fd.png" alt="Office" />
+                            <h4>MS Office 2013 <span class="badge" style="background:rgba(0,120,215,0.2);color:#4da6ff;">Blue LITE</span></h4>
+                        </div>
+                        <div class="office-body">
+                            <span><i class="fas fa-check"></i> Home &amp; Student</span>
+                        </div>
+                        <div class="office-actions">
+                            <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=HomeStudentRetail&amp;platform=x64&amp;language=en-us&amp;version=O15GA" target="_blank" class="btn-dl"><i class="fas fa-download"></i> x64</a>
+                            <a href="https://c2rsetup.officeapps.live.com/c2r/download.aspx?ProductreleaseID=HomeStudentRetail&amp;platform=x86&amp;language=en-us&amp;version=O15GA" target="_blank" class="btn-dl"><i class="fas fa-download"></i> x86</a>
+                            <a href="https://officecdn.microsoft.com/db/39168d7e-077b-48e7-872c-b232c3e72675/media/en-us/HomeStudentRetail.img" target="_blank" class="btn-outline"><i class="fas fa-hdd"></i> Offline (2GB)</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center" style="font-size:0.7rem; color:var(--text-muted); margin-top:0.8rem; text-align:center;">
+                    <i class="fas fa-key"></i> Activation key available via standard tools
+                </div>
+            </div>
+        </div>
+
+        <!-- ════════════════════════════════════════ -->
+        <!-- EXTERNAL LINKS ROW                       -->
+        <!-- ════════════════════════════════════════ -->
+        <div class="external-links">
+            <a href="https://massgrave.dev/" target="_blank" class="btn-dl">
+                <i class="fas fa-external-link-alt"></i> Massgrave
+            </a>
+            <a href="https://cracksurl.com/" target="_blank" class="btn-dl">
+                <i class="fas fa-external-link-alt"></i> Cracksurl
+            </a>
+            <a href="https://appdoze.net/" target="_blank" class="btn-dl">
+                <i class="fas fa-external-link-alt"></i> Appdoze
+            </a>
+            <a href="https://getintopc.com/" target="_blank" class="btn-dl">
+                <i class="fas fa-external-link-alt"></i> GetIntoPC
+            </a>
+        </div>
+
+        <div class="site-footer">
+            <i class="fas fa-shield-halved"></i> Goriber PC Tools — Curated optimization for advanced users &nbsp;|&nbsp;
+            <a href="https://goribercracks.github.io/" target="_blank">Main Site</a>
+        </div>
+
+    </div>
+
+    <script>
+        // ─── Copy command ───
+        function setupCopyButtons() {
+            document.querySelectorAll('.btn-copy-sm[data-copy-text]').forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var text = this.getAttribute('data-copy-text');
+                    copyTextToClipboard(text, this);
+                });
+            });
+        }
+
+        function copyTextToClipboard(text, btn) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(function() {
+                    showCopied(btn);
+                }).catch(function() {
+                    fallbackCopy(text, btn);
+                });
+            } else {
+                fallbackCopy(text, btn);
+            }
+        }
+
+        function fallbackCopy(text, btn) {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            ta.style.top = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                var success = document.execCommand('copy');
+                if (success) {
+                    showCopied(btn);
+                } else {
+                    alert('Failed to copy. Please copy manually.');
+                }
+            } catch (e) {
+                alert('Failed to copy. Please copy manually.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function showCopied(btn) {
+            var origHTML = btn.innerHTML;
+            btn.classList.add('copied');
+            btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+            setTimeout(function() {
+                btn.classList.remove('copied');
+                btn.innerHTML = origHTML;
+            }, 2000);
+        }
+
+        // ─── Init ───
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupCopyButtons);
+        } else {
+            setupCopyButtons();
+        }
+
+        console.log('□ Goriber PC Tools loaded.');
+    </script>
+
+</body>
+</html>
