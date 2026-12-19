@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+<meta name="theme-color" content="#0f0f0f" />
+<title>Goriber Cracks - Android Games</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+    /* ─── RESET ─── */
+    *, *::before, *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+        --bg: #0f0f0f;
+        --surface: #151515;
+        --surface-2: #1a1a1a;
+        --accent: #5e17eb;
+        --accent-2: #7a3cf0;
+        --text: #ffffff;
+        --muted: #b0b0b0;
+        --dim: #7c7c7c;
+        --line: rgba(255, 255, 255, 0.08);
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+        touch-action: manipulation;
+    }
+
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+    [hidden] { display: none !important; }
+
+    /* ─── HEADER ─── */
+    .site-header {
+        width: 100%;
+        padding: calc(0.85rem + env(safe-area-inset-top)) 1rem 0.85rem;
+        background: rgba(15, 15, 15, 0.96);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .site-header .logo {
+        max-height: 44px;
+        width: auto;
+    }
+
+    /* ─── PASSWORD OVERLAY ─── */
+    #overlay {
+        position: fixed;
+        inset: 0;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+        z-index: 999999;
+        transition: opacity 0.5s ease;
+    }
+
+    #overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .overlay-box {
+        width: 100%;
+        max-width: 340px;
+        text-align: center;
+    }
+
+    .overlay-box h2 {
+        font-weight: 600;
+        font-size: 1.35rem;
+        margin-bottom: 20px;
+        color: #fff;
+    }
+
+    .pw-field {
+        position: relative;
+        margin-bottom: 12px;
+    }
+
+    .pw-field input {
+        width: 100%;
+        height: 52px;
+        padding: 0 50px 0 16px;
+        font-size: 16px;
+        font-family: inherit;
+        color: #fff;
+        background: #1c1c1c;
+        border: 1px solid #2e2e2e;
+        border-radius: 14px;
+        outline: none;
+        transition: border-color 0.2s ease, background 0.2s ease;
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    .pw-field input::placeholder { color: #666; }
+
+    .pw-field input:focus {
+        border-color: var(--accent);
+        background: #202020;
+    }
+
+    .pw-toggle {
+        position: absolute;
+        right: 5px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 42px;
+        height: 42px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: #888;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .pw-toggle:active { color: #fff; }
+
+    .overlay-box .btn {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 14px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .overlay-box .btn:active { background: var(--accent-2); }
+
+    .overlay-box .error {
+        color: #f55;
+        display: none;
+        margin-top: 14px;
+        font-size: 0.85rem;
+    }
+
+    .loading-view { display: none; }
+
+    .loading-view .loader-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .loading-view .loader-wrap .label {
+        font-size: 1.05rem;
+        font-weight: 400;
+        color: #ddd;
+    }
+
+    .loading-view .loader-wrap .label strong {
+        font-weight: 600;
+        color: #fff;
+    }
+
+    .spinner {
+        width: 48px;
+        height: 48px;
+        border: 5px solid rgba(255, 255, 255, 0.1);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── MAIN CONTENT ─── */
+    #page-content {
+        display: none;
+        width: 100%;
+        max-width: 980px;
+        padding: 14px 12px calc(30px + env(safe-area-inset-bottom));
+        margin: 0 auto;
+    }
+
+    /* ── Top buttons ── */
+    .top-bar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .chip-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 46px;
+        padding: 0 14px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: #fff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip-btn:active {
+        background: #1d1d1d;
+        border-color: var(--accent);
+    }
+
+    .chip-btn i { font-size: 0.95rem; }
+
+    /* ─── SEARCH POP ─── */
+    .search-pop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 60;
+        background: rgba(15, 15, 15, 0.98);
+        border-bottom: 1px solid var(--line);
+        padding: calc(0.85rem + env(safe-area-inset-top)) 1rem 0.85rem;
+        animation: popDown 0.18s ease;
+    }
+
+    @keyframes popDown {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .search-pop-inner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .search-field {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .search-field .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #777;
+        font-size: 0.85rem;
+        pointer-events: none;
+    }
+
+    .search-input {
+        width: 100%;
+        height: 44px;
+        padding: 0 40px 0 40px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: #fff;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 500;
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .search-input::placeholder { color: #666; font-weight: 400; }
+
+    .search-input:focus {
+        border-color: var(--accent);
+        background: #1a1a1a;
+    }
+
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration {
+        -webkit-appearance: none;
+        display: none;
+    }
+
+    .search-clear {
+        position: absolute;
+        right: 4px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: #888;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .search-clear:active { color: #fff; }
+
+    .search-cancel {
+        flex: 0 0 auto;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: #bbb;
+        font-size: 0.78rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .search-cancel:active {
+        background: #1d1d1d;
+        color: #fff;
+    }
+
+    /* ── Cards Grid ── */
+    .preview-container {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px 10px;
+        width: 100%;
+    }
+
+    .game-card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        text-align: left;
+        color: inherit;
+        cursor: pointer;
+        transition: transform 0.12s ease;
+    }
+
+    .game-card:active { transform: scale(0.96); }
+
+    .icon-wrap {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #1c1c1c;
+        border: 1px solid var(--line);
+    }
+
+    .game-icon {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .game-name {
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.25;
+        color: #fff;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        min-height: 2.5em;
+        word-break: break-word;
+    }
+
+    .game-sub {
+        font-size: 0.62rem;
+        font-weight: 400;
+        color: var(--dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .meta-tags {
+        display: flex;
+        gap: 4px;
+        flex-wrap: nowrap;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+    }
+
+    .tag {
+        flex: 0 0 auto;
+        font-size: 0.58rem;
+        font-weight: 500;
+        line-height: 1.4;
+        padding: 2px 7px;
+        border-radius: 20px;
+        white-space: nowrap;
+        border: 1px solid rgba(94, 23, 235, 0.55);
+        background: rgba(94, 23, 235, 0.18);
+        color: #fff;
+    }
+
+    .tag-platform {
+        border-color: #ffaa00;
+        background: rgba(255, 170, 0, 0.15);
+        color: #ffaa00;
+    }
+
+    .tag-old {
+        border-color: #ffaa00;
+        background: rgba(255, 170, 0, 0.15);
+        color: #ffaa00;
+    }
+
+    .tag-mod {
+        border-color: #00c896;
+        background: rgba(0, 200, 150, 0.12);
+        color: #00c896;
+    }
+
+    .tag-size {
+        border-color: #333;
+        background: rgba(255, 255, 255, 0.05);
+        color: #a0a0a0;
+    }
+
+    /* ── No results ── */
+    .no-results {
+        display: none;
+        text-align: center;
+        color: #555;
+        font-size: 0.9rem;
+        font-weight: 500;
+        width: 100%;
+        padding: 40px 20px;
+    }
+
+    .no-results.show { display: block; }
+
+    /* ── Back link ── */
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        margin-top: 26px;
+        padding: 14px 0;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.82rem;
+    }
+
+    .back-link:active { color: var(--accent-2); }
+
+    /* ─── GAME DETAIL MODAL (fixed poster clipping) ─── */
+    .game-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        background: rgba(0, 0, 0, 0.92);
+    }
+
+    .game-modal.active { display: flex; }
+
+    .game-modal-content {
+        position: relative;
+        background: var(--surface-2);
+        border-radius: 22px;
+        width: 100%;
+        max-width: 520px;
+        max-height: 88vh;
+        max-height: 88dvh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+        animation: modalPop 0.22s ease;
+    }
+
+    @keyframes modalPop {
+        from { opacity: 0; transform: translateY(14px) scale(0.97); }
+        to { opacity: 1; transform: none; }
+    }
+
+    .game-modal-close {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 5;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .game-modal-close:active { background: rgba(255, 255, 255, 0.15); }
+
+    .game-modal-body {
+        padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .game-modal-body::-webkit-scrollbar { width: 3px; }
+    .game-modal-body::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 4px;
+    }
+
+    .game-modal-cover {
+        position: relative;
+        height: 150px;
+        margin: 0 -16px;
+        background: #111;
+        overflow: hidden;
+    }
+
+    .game-modal-cover .cover-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .game-modal-cover::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(26, 26, 26, 0) 40%, var(--surface-2) 100%);
+        pointer-events: none;
+    }
+
+    .poster-row {
+        display: flex;
+        gap: 12px;
+        align-items: flex-end;
+        margin-top: -38px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .poster-row .poster {
+        width: 82px;
+        height: 82px;
+        flex: 0 0 82px;
+        aspect-ratio: 1 / 1;
+        border-radius: 18px;
+        object-fit: cover;
+        border: 3px solid var(--surface-2);
+        background: #2a2a2a;
+        display: block;
+    }
+
+    .poster-row .info {
+        flex: 1;
+        min-width: 0;
+        padding-top: 40px;
+        padding-bottom: 2px;
+    }
+
+    .poster-row .info h2 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 0.15rem;
+        word-break: break-word;
+    }
+
+    .poster-row .info .sub {
+        color: var(--dim);
+        font-size: 0.7rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .poster-row .info .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .game-modal .tag {
+        font-size: 0.6rem;
+        padding: 3px 8px;
+    }
+
+    .description {
+        margin-top: 14px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        line-height: 1.65;
+    }
+
+    .download-section {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .dl-label {
+        font-size: 0.62rem;
+        color: var(--dim);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .download-btn-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 46px;
+        padding: 0 18px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.82rem;
+        transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .download-btn:active {
+        background: var(--accent-2);
+        transform: scale(0.98);
+    }
+
+    .download-btn i { font-size: 0.9rem; }
+
+    .close-modal-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        height: 44px;
+        margin-top: 12px;
+        border-radius: 14px;
+        background: transparent;
+        border: 1px solid #2a2a2a;
+        color: #888;
+        font-weight: 600;
+        font-size: 0.78rem;
+        cursor: pointer;
+    }
+
+    .close-modal-btn:active {
+        background: rgba(255, 255, 255, 0.05);
+        color: #fff;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (min-width: 480px) {
+        .preview-container { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .game-name { font-size: 0.82rem; }
+    }
+
+    @media (min-width: 720px) {
+        .preview-container { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px 14px; }
+        .game-name { font-size: 0.85rem; }
+        #page-content { padding: 22px 20px 40px; }
+        .game-modal-cover { height: 190px; }
+        .poster-row .poster { width: 96px; height: 96px; flex: 0 0 96px; }
+        .poster-row .info h2 { font-size: 1.2rem; }
+    }
+
+    @media (min-width: 1000px) {
+        .preview-container { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    }
+</style>
+</head>
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header class="site-header" id="siteHeader">
+        <img
+            class="logo"
+            src="https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/goribercrackslogo.png"
+            alt="Goriber Cracks"
+        />
+    </header>
+
+    <!-- ─── SEARCH POP ─── -->
+    <div class="search-pop" id="searchPop" hidden>
+        <div class="search-pop-inner">
+            <div class="search-field">
+                <i class="fas fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                <input
+                    class="search-input"
+                    id="searchInput"
+                    type="search"
+                    placeholder="Search games"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    enterkeyhint="search"
+                />
+                <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+                    <i class="fas fa-circle-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button class="search-cancel" id="searchCancel" type="button">Cancel</button>
+        </div>
+    </div>
+
+    <!-- ─── PASSWORD OVERLAY ─── -->
+    <div id="overlay">
+        <div class="overlay-box">
+            <form id="prompt-view" autocomplete="off" novalidate>
+                <h2>Enter Password</h2>
+                <div class="pw-field">
+                    <input
+                        type="password"
+                        id="pw-input"
+                        placeholder="Password"
+                        inputmode="text"
+                        autocapitalize="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        enterkeyhint="go"
+                    />
+                    <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password">
+                        <i class="fas fa-eye" id="pw-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <button type="submit" class="btn" id="unlock-btn">Unlock</button>
+                <p class="error" id="error-msg">Wrong password. Try again.</p>
+            </form>
+
+            <div class="loading-view" id="loading-view">
+                <div class="loader-wrap">
+                    <div class="spinner"></div>
+                    <p class="label"><strong>Logging in…</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <main id="page-content">
+
+        <div class="top-bar">
+            <a class="chip-btn" id="discordBtn" href="https://discord.com/invite/eqTFkDPyXE" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-discord" aria-hidden="true"></i>
+                <span>Discord</span>
+            </a>
+            <button class="chip-btn" id="searchToggle" type="button" aria-expanded="false" aria-controls="searchPop">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <span>Search</span>
+            </button>
+        </div>
+
+        <div class="preview-container" id="cardContainer"></div>
+
+        <div class="no-results" id="noResults">No games match your search.</div>
+
+        <a class="back-link" href="https://goribercracks.github.io/wgames.html">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i>
+            <span>Back to Games</span>
+        </a>
+
+    </main>
+
+    <!-- ─── GAME DETAIL MODAL ─── -->
+    <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="game-modal-content">
+            <button class="game-modal-close" id="modalCloseBtn" type="button" aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <div class="game-modal-body">
+                <div class="game-modal-cover">
+                    <img class="cover-img" id="modalCoverImg" src="" alt="" />
+                </div>
+
+                <div class="poster-row">
+                    <img class="poster" id="modalPoster" src="" alt="" />
+                    <div class="info">
+                        <h2 id="modalTitle">Game Title</h2>
+                        <div class="sub" id="modalSub"></div>
+                        <div class="tags" id="modalTags"></div>
+                    </div>
+                </div>
+
+                <p class="description" id="modalDesc"></p>
+
+                <div class="download-section">
+                    <div class="dl-label">Download</div>
+                    <div class="download-btn-wrap" id="modalDownloadWrap"></div>
+                </div>
+
+                <button class="close-modal-btn" id="modalCloseBtn2" type="button">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                    <span>Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── PASSWORD SCRIPT ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            var PASSWORD = '5678';
+            var STORAGE_KEY = 'site_password';
+
+            var overlay = document.getElementById('overlay');
+            var pageContent = document.getElementById('page-content');
+            var promptView = document.getElementById('prompt-view');
+            var loadingView = document.getElementById('loading-view');
+            var pwInput = document.getElementById('pw-input');
+            var pwToggle = document.getElementById('pw-toggle');
+            var pwEye = document.getElementById('pw-eye');
+            var errorMsg = document.getElementById('error-msg');
+
+            function showView(viewId) {
+                promptView.style.display = viewId === 'prompt' ? 'block' : 'none';
+                loadingView.style.display = viewId === 'loading' ? 'block' : 'none';
+            }
+
+            function showError(show) {
+                errorMsg.style.display = show ? 'block' : 'none';
+            }
+
+            function unlockPage() {
+                overlay.classList.add('hidden');
+                pageContent.style.display = 'block';
+                setTimeout(function () {
+                    overlay.style.display = 'none';
+                }, 600);
+            }
+
+            function savePassword(pw) {
+                try { localStorage.setItem(STORAGE_KEY, pw); } catch (e) {}
+            }
+
+            function loadSavedPassword() {
+                try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+            }
+
+            function attemptLogin(inputPw, fromSaved) {
+                var pw = (inputPw || '').trim();
+                showView('loading');
+
+                var delay = fromSaved ? 800 : 1400;
+                setTimeout(function () {
+                    if (pw === PASSWORD) {
+                        savePassword(pw);
+                        unlockPage();
+                    } else {
+                        if (fromSaved) {
+                            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                        }
+                        showView('prompt');
+                        pwInput.value = '';
+                        pwInput.focus();
+                        showError(true);
+                    }
+                }, delay);
+            }
+
+            function handleSubmit() {
+                var val = pwInput.value.trim();
+                if (!val) { pwInput.focus(); return; }
+                showError(false);
+                attemptLogin(val, false);
+            }
+
+            promptView.addEventListener('submit', function (e) {
+                e.preventDefault();
+                handleSubmit();
+            });
+
+            pwToggle.addEventListener('click', function () {
+                var isPassword = pwInput.type === 'password';
+                pwInput.type = isPassword ? 'text' : 'password';
+                pwEye.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+                pwToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+                pwInput.focus();
+            });
+
+            function init() {
+                var saved = loadSavedPassword();
+                if (saved) {
+                    showView('loading');
+                    attemptLogin(saved, true);
+                } else {
+                    showView('prompt');
+                    pwInput.focus();
+                    showError(false);
+                }
+            }
+
+            init();
+        })();
+    </script>
+
+    <!-- ─── GAMES (JSON DRIVEN) ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            var FALLBACK_DATA = {
+                site: {
+                    discord: 'https://discord.com/invite/eqTFkDPyXE'
+                },
+                games: [
+                    {
+                        id: 'nfs-mw',
+                        name: 'NFS Most Wanted Mobile',
+                        publisher: 'Electronic Arts',
+                        year: '2015',
+                        genres: ['Racing', 'Open World'],
+                        platforms: ['Mobile'],
+                        specialTags: ['OPTIONAL MONEY MOD', '60 FPS unlocked', 'Android 16 Support', '64bit support'],
+                        icon: 'https://assets-prd.ignimgs.com/2022/08/31/eanfsm-1661952841193.jpg',
+                        cover: 'https://assets-prd.ignimgs.com/2022/08/31/eanfsm-1661952841193.jpg',
+                        description: 'Need for Speed: Most Wanted brings open-world street racing to mobile. Outrun the cops, upgrade your cars and climb the Most Wanted list. This build includes an optional money mod, unlocked 60 FPS, Android 16 support and 64-bit support.',
+                        downloadLinks: [
+                            { label: 'Download NFS Most Wanted', url: 'https://dri.me/TsEZdT9KEuwgiwUNFMxsiVpHhgXVg7' }
+                        ]
+                    },
+                    {
+                        id: 're4',
+                        name: 'Resident Evil 4',
+                        publisher: 'Capcom',
+                        year: '2008',
+                        genres: ['Horror', 'Action'],
+                        platforms: ['Mobile'],
+                        specialTags: [],
+                        icon: 'https://cdn.mobygames.com/covers/5495778-resident-evil-4-mobile-edition-iphone-front-cover.jpg',
+                        cover: 'https://cdn.mobygames.com/covers/5495778-resident-evil-4-mobile-edition-iphone-front-cover.jpg',
+                        description: 'A classic survival horror game where you fight through hordes of infected villagers in a remote Spanish village.',
+                        downloadLinks: [
+                            { label: 'Download Resident Evil 4', url: 'https://drive.google.com/file/d/1jJ5NdAce0__UZHVo0gNWfbt8mCJaxFwi/view?usp=sharing' }
+                        ]
+                    },
+                    {
+                        id: 'minecraft',
+                        name: 'Minecraft',
+                        publisher: 'Mojang',
+                        year: '2011',
+                        genres: ['Open World', 'Survival'],
+                        platforms: ['Mobile'],
+                        specialTags: ['OLD', '100MB'],
+                        icon: 'https://thumbs.dreamstime.com/b/minecraft-logo-online-game-dirt-block-illustrations-concept-design-isolated-186775550.jpg',
+                        cover: 'https://thumbs.dreamstime.com/b/minecraft-logo-online-game-dirt-block-illustrations-concept-design-isolated-186775550.jpg',
+                        description: 'Explore infinite worlds and build everything from simple homes to grand castles. Play in creative mode with unlimited resources or mine deep into the world in survival mode.',
+                        downloadLinks: [
+                            { label: 'Download Minecraft (Low End)', url: 'https://drive.google.com/file/d/1htebNjCwF64TlAY_Evp89wHylEFdIymT/view' },
+                            { label: 'Download Minecraft (Normal)', url: 'https://dlandroid.com/minecraft-pe-apk-mod/download/' }
+                        ]
+                    },
+                    {
+                        id: 'brothers',
+                        name: 'Brothers: A Tale of Two Sons',
+                        publisher: '505 Games',
+                        year: '2013',
+                        genres: ['Adventure', 'Puzzle'],
+                        platforms: ['Mobile'],
+                        specialTags: ['1GB'],
+                        icon: 'https://is1-ssl.mzstatic.com/image/thumb/Purple118/v4/3e/8c/f2/3e8cf28d-7488-c8d9-166c-833bdc8a923c/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-8.png/1200x630wa.png',
+                        cover: 'https://is1-ssl.mzstatic.com/image/thumb/Purple118/v4/3e/8c/f2/3e8cf28d-7488-c8d9-166c-833bdc8a923c/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-8.png/1200x630wa.png',
+                        description: 'Guide two brothers on an epic fairy tale journey of discovery, loss, adventure, and mystery. Control both brothers simultaneously using dual virtual joysticks.',
+                        downloadLinks: [
+                            { label: 'Download Brothers', url: 'https://s8.androidloading.net/700839b1d52ffac09ce7958bdfdaa3de/1766518832/2/2024-04/1712611668_brothers_atots_v1_0_0.xapk' }
+                        ]
+                    },
+                    {
+                        id: 'a9',
+                        name: 'Asphalt 9 OLD MOD',
+                        publisher: 'Gameloft',
+                        year: '2018',
+                        genres: ['Racing', 'Action'],
+                        platforms: ['Mobile'],
+                        specialTags: ['OLD OG Engine'],
+                        icon: 'https://vignette.wikia.nocookie.net/asphalt/images/2/22/A9_1.0_icon.png/revision/latest?cb=20180420125431',
+                        cover: 'https://vignette.wikia.nocookie.net/asphalt/images/2/22/A9_1.0_icon.png/revision/latest?cb=20180420125431',
+                        description: 'The ultimate arcade racing game with hypercars, drift mechanics, and stunning tracks. Race through beautiful locations around the world.',
+                        downloadLinks: [
+                            { label: 'Download Asphalt 9', url: 'https://drive.google.com/file/d/1XOvQZJX4l89mEoOMtQb--fa3HykuFdp6/view' }
+                        ]
+                    },
+                    {
+                        id: 'nova-legacy',
+                        name: 'Nova Legacy',
+                        publisher: 'Gameloft',
+                        year: '2017',
+                        genres: ['Action', 'Sci-Fi'],
+                        platforms: ['Mobile'],
+                        specialTags: [],
+                        icon: 'https://img.apponic.com/125/125/83d608ebe7810b9a9977f4ff67b4a8e2.png',
+                        cover: 'https://img.apponic.com/125/125/83d608ebe7810b9a9977f4ff67b4a8e2.png',
+                        description: 'A sci-fi first-person shooter where you battle alien forces in a futuristic setting. Play as Kal Wardin, a veteran soldier called back to defend humanity.',
+                        downloadLinks: [
+                            { label: 'Download Nova Legacy', url: 'https://liteapks.com/download/n-o-v-a-legacy-18241/1' }
+                        ]
+                    },
+                    {
+                        id: 'gno',
+                        name: 'Gangstar New Orleans',
+                        publisher: 'Gameloft',
+                        year: '2017',
+                        genres: ['Open World', 'Action'],
+                        platforms: ['Mobile'],
+                        specialTags: ['Offline MOD'],
+                        icon: 'https://cdn.mobygames.com/covers/9175155-gangstar-new-orleans-android-front-cover.png',
+                        cover: 'https://cdn.mobygames.com/covers/9175155-gangstar-new-orleans-android-front-cover.png',
+                        description: 'The largest open-world game on mobile, set in the vibrant city of New Orleans. Build your criminal empire with exciting story missions.',
+                        downloadLinks: [
+                            { label: 'Download Gangstar New Orleans', url: '#' }
+                        ]
+                    }
+                ]
+            };
+
+            function esc(value) {
+                return String(value == null ? '' : value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function placeholderIcon(name) {
+                var words = String(name || '?').trim().split(/\s+/);
+                var acronym = null;
+                for (var i = 0; i < words.length; i++) {
+                    var w = words[i];
+                    if (w.length <= 4 && w === w.toUpperCase() && /[A-Z]/.test(w)) {
+                        acronym = w;
+                        break;
+                    }
+                }
+                var initials = acronym || words.slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+                if (!initials) initials = '?';
+
+                var svg =
+                    '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320">' +
+                    '<rect width="320" height="320" fill="#1c1c1c"/>' +
+                    '<text x="160" y="200" text-anchor="middle" font-family="Poppins,Arial,Helvetica,sans-serif" ' +
+                    'font-size="104" font-weight="700" fill="#5e17eb">' + esc(initials) + '</text>' +
+                    '</svg>';
+
+                return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+            }
+
+            function collectTags(game) {
+                var list = [];
+
+                (game.genres || []).forEach(function (g) {
+                    list.push({ text: g, cls: 'tag' });
+                });
+
+                (game.specialTags || []).forEach(function (s) {
+                    var low = String(s).toLowerCase();
+                    var cls = 'tag';
+                    if (low.indexOf('old') !== -1) cls = 'tag tag-old';
+                    else if (low.indexOf('offline') !== -1 || low.indexOf('mod') !== -1) cls = 'tag tag-mod';
+                    else if (/\d+\s*(gb|mb|kb)/.test(low)) cls = 'tag tag-size';
+                    list.push({ text: s, cls: cls });
+                });
+
+                (game.platforms || []).forEach(function (p) {
+                    list.push({ text: p, cls: 'tag tag-platform' });
+                });
+
+                return list;
+            }
+
+            var cardContainer = document.getElementById('cardContainer');
+            var noResults = document.getElementById('noResults');
+            var discordBtn = document.getElementById('discordBtn');
+
+            var searchPop = document.getElementById('searchPop');
+            var searchToggle = document.getElementById('searchToggle');
+            var searchInput = document.getElementById('searchInput');
+            var searchClear = document.getElementById('searchClear');
+            var searchCancel = document.getElementById('searchCancel');
+
+            var modal = document.getElementById('gameModal');
+            var modalCloseBtn = document.getElementById('modalCloseBtn');
+            var modalCloseBtn2 = document.getElementById('modalCloseBtn2');
+            var modalCoverImg = document.getElementById('modalCoverImg');
+            var modalPoster = document.getElementById('modalPoster');
+            var modalTitle = document.getElementById('modalTitle');
+            var modalSub = document.getElementById('modalSub');
+            var modalTags = document.getElementById('modalTags');
+            var modalDesc = document.getElementById('modalDesc');
+            var modalDownloadWrap = document.getElementById('modalDownloadWrap');
+
+            var gamesById = {};
+
+            function buildCard(game) {
+                var card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'game-card';
+                card.setAttribute('data-id', game.id);
+
+                var haystack = [
+                    game.name || '',
+                    game.publisher || '',
+                    game.year || ''
+                ].concat(game.genres || [], game.platforms || [], game.specialTags || [])
+                 .join(' ').toLowerCase();
+
+                card.setAttribute('data-text', haystack);
+
+                var tags = collectTags(game);
+                var tagsHTML = tags.map(function (t) {
+                    return '<span class="' + t.cls + '">' + esc(t.text) + '</span>';
+                }).join('');
+
+                var subText = [game.publisher, game.year].filter(Boolean).join(' · ');
+
+                card.innerHTML =
+                    '<div class="icon-wrap">' +
+                        '<img class="game-icon" alt="' + esc(game.name) + '" src="' + esc(game.icon || placeholderIcon(game.name)) + '">' +
+                    '</div>' +
+                    '<div class="game-name">' + esc(game.name) + '</div>' +
+                    '<div class="game-sub">' + esc(subText) + '</div>' +
+                    '<div class="meta-tags">' + tagsHTML + '</div>';
+
+                var img = card.querySelector('.game-icon');
+                img.addEventListener('error', function () {
+                    this.src = placeholderIcon(game.name);
+                }, { once: true });
+
+                card.addEventListener('click', function () {
+                    openModal(game.id);
+                });
+
+                return card;
+            }
+
+            function renderCards(games) {
+                cardContainer.innerHTML = '';
+                gamesById = {};
+
+                games.forEach(function (game) {
+                    if (!game || !game.id) return;
+                    gamesById[game.id] = game;
+                    cardContainer.appendChild(buildCard(game));
+                });
+
+                filterCards();
+            }
+
+            function filterCards() {
+                var query = searchInput.value.trim().toLowerCase();
+                var cards = cardContainer.querySelectorAll('.game-card');
+                var visible = 0;
+
+                cards.forEach(function (card) {
+                    var text = card.getAttribute('data-text') || '';
+                    if (query === '' || text.indexOf(query) !== -1) {
+                        card.classList.remove('hidden');
+                        visible++;
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+
+                if (visible === 0 && query !== '') {
+                    noResults.classList.add('show');
+                } else {
+                    noResults.classList.remove('show');
+                }
+
+                searchClear.hidden = searchInput.value.length === 0;
+            }
+
+            function openSearch() {
+                searchPop.hidden = false;
+                searchToggle.setAttribute('aria-expanded', 'true');
+                searchInput.focus();
+                searchClear.hidden = searchInput.value.length === 0;
+            }
+
+            function closeSearch(clearValue) {
+                searchPop.hidden = true;
+                searchToggle.setAttribute('aria-expanded', 'false');
+
+                if (clearValue) {
+                    searchInput.value = '';
+                    searchClear.hidden = true;
+                }
+
+                filterCards();
+                searchInput.blur();
+            }
+
+            searchToggle.addEventListener('click', function () {
+                if (searchPop.hidden) { openSearch(); } else { closeSearch(true); }
+            });
+
+            searchCancel.addEventListener('click', function () {
+                closeSearch(true);
+            });
+
+            searchClear.addEventListener('click', function () {
+                searchInput.value = '';
+                searchClear.hidden = true;
+                filterCards();
+                searchInput.focus();
+            });
+
+            searchInput.addEventListener('input', filterCards);
+
+            function openModal(gameId) {
+                var game = gamesById[gameId];
+                if (!game) return;
+
+                if (!searchPop.hidden) { closeSearch(false); }
+
+                var iconSrc = game.icon || placeholderIcon(game.name);
+                var coverSrc = game.cover || iconSrc;
+
+                modalCoverImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = placeholderIcon(game.name);
+                };
+                modalCoverImg.src = coverSrc;
+                modalCoverImg.alt = game.name;
+
+                modalPoster.onerror = function () {
+                    this.onerror = null;
+                    this.src = placeholderIcon(game.name);
+                };
+                modalPoster.src = iconSrc;
+                modalPoster.alt = game.name;
+
+                modalTitle.textContent = game.name || '';
+                modalSub.textContent = [game.publisher, game.year].filter(Boolean).join(' · ');
+
+                var tags = collectTags(game);
+                modalTags.innerHTML = tags.map(function (t) {
+                    return '<span class="' + t.cls + '">' + esc(t.text) + '</span>';
+                }).join('');
+
+                modalDesc.textContent = game.description || '';
+
+                modalDownloadWrap.innerHTML = '';
+                (game.downloadLinks || []).forEach(function (link) {
+                    var a = document.createElement('a');
+                    a.className = 'download-btn';
+                    a.href = link.url || '#';
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i><span>' + esc(link.label || 'Download') + '</span>';
+                    modalDownloadWrap.appendChild(a);
+                });
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalCloseBtn2.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                if (modal.classList.contains('active')) { closeModal(); return; }
+                if (!searchPop.hidden) { closeSearch(true); }
+            });
+
+            function applySiteConfig(data) {
+                var site = (data && data.site) || {};
+                if (site.discord) {
+                    discordBtn.href = site.discord;
+                } else {
+                    discordBtn.href = 'https://discord.com/invite/eqTFkDPyXE';
+                }
+            }
+
+            function loadGames() {
+                var url = 'games.json?t=' + Date.now();
+
+                fetch(url, { cache: 'no-store' })
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        if (!data || !Array.isArray(data.games)) {
+                            throw new Error('games.json is missing a "games" array');
+                        }
+                        applySiteConfig(data);
+                        renderCards(data.games);
+                    })
+                    .catch(function (err) {
+                        console.warn('games.json could not be loaded, using built-in data.', err);
+                        applySiteConfig(FALLBACK_DATA);
+                        renderCards(FALLBACK_DATA.games);
+                    });
+            }
+
+            loadGames();
+        })();
+    </script>
+
+</body>
+</html>
