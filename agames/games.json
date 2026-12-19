@@ -1,0 +1,113 @@
+{
+  "site": {
+    "discord": "https://discord.com/invite/eqTFkDPyXE"
+  },
+  "games": [
+    {
+      "id": "nfs-mw",
+      "name": "NFS Most Wanted Mobile",
+      "publisher": "Electronic Arts",
+      "year": "2015",
+      "genres": ["Racing", "Open World"],
+      "platforms": ["Mobile"],
+      "specialTags": ["OPTIONAL MONEY MOD", "60 FPS unlocked", "Android 16 Support", "64bit support"],
+      "icon": "https://assets-prd.ignimgs.com/2022/08/31/eanfsm-1661952841193.jpg",
+      "cover": "https://assets-prd.ignimgs.com/2022/08/31/eanfsm-1661952841193.jpg",
+      "description": "Need for Speed: Most Wanted brings open-world street racing to mobile. Outrun the cops, upgrade your cars and climb the Most Wanted list. This build includes an optional money mod, unlocked 60 FPS, Android 16 support and 64-bit support.",
+      "downloadLinks": [
+        { "label": "Download NFS Most Wanted", "url": "https://dri.me/TsEZdT9KEuwgiwUNFMxsiVpHhgXVg7" }
+      ]
+    },
+    {
+      "id": "re4",
+      "name": "Resident Evil 4",
+      "publisher": "Capcom",
+      "year": "2008",
+      "genres": ["Horror", "Action"],
+      "platforms": ["Mobile"],
+      "specialTags": [],
+      "icon": "https://cdn.mobygames.com/covers/5495778-resident-evil-4-mobile-edition-iphone-front-cover.jpg",
+      "cover": "https://cdn.mobygames.com/covers/5495778-resident-evil-4-mobile-edition-iphone-front-cover.jpg",
+      "description": "A classic survival horror game where you fight through hordes of infected villagers in a remote Spanish village.",
+      "downloadLinks": [
+        { "label": "Download Resident Evil 4", "url": "https://drive.google.com/file/d/1jJ5NdAce0__UZHVo0gNWfbt8mCJaxFwi/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "minecraft",
+      "name": "Minecraft",
+      "publisher": "Mojang",
+      "year": "2011",
+      "genres": ["Open World", "Survival"],
+      "platforms": ["Mobile"],
+      "specialTags": ["OLD", "100MB"],
+      "icon": "https://thumbs.dreamstime.com/b/minecraft-logo-online-game-dirt-block-illustrations-concept-design-isolated-186775550.jpg",
+      "cover": "https://thumbs.dreamstime.com/b/minecraft-logo-online-game-dirt-block-illustrations-concept-design-isolated-186775550.jpg",
+      "description": "Explore infinite worlds and build everything from simple homes to grand castles. Play in creative mode with unlimited resources or mine deep into the world in survival mode.",
+      "downloadLinks": [
+        { "label": "Download Minecraft (Low End)", "url": "https://drive.google.com/file/d/1htebNjCwF64TlAY_Evp89wHylEFdIymT/view" },
+        { "label": "Download Minecraft (Normal)", "url": "https://dlandroid.com/minecraft-pe-apk-mod/download/" }
+      ]
+    },
+    {
+      "id": "brothers",
+      "name": "Brothers: A Tale of Two Sons",
+      "publisher": "505 Games",
+      "year": "2013",
+      "genres": ["Adventure", "Puzzle"],
+      "platforms": ["Mobile"],
+      "specialTags": ["1GB"],
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple118/v4/3e/8c/f2/3e8cf28d-7488-c8d9-166c-833bdc8a923c/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-8.png/1200x630wa.png",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Purple118/v4/3e/8c/f2/3e8cf28d-7488-c8d9-166c-833bdc8a923c/AppIcon-1x_U007emarketing-0-0-GLES2_U002c0-512MB-sRGB-0-0-0-85-220-0-0-0-8.png/1200x630wa.png",
+      "description": "Guide two brothers on an epic fairy tale journey of discovery, loss, adventure, and mystery. Control both brothers simultaneously using dual virtual joysticks.",
+      "downloadLinks": [
+        { "label": "Download Brothers", "url": "https://s8.androidloading.net/700839b1d52ffac09ce7958bdfdaa3de/1766518832/2/2024-04/1712611668_brothers_atots_v1_0_0.xapk" }
+      ]
+    },
+    {
+      "id": "a9",
+      "name": "Asphalt 9 OLD MOD",
+      "publisher": "Gameloft",
+      "year": "2018",
+      "genres": ["Racing", "Action"],
+      "platforms": ["Mobile"],
+      "specialTags": ["OLD OG Engine"],
+      "icon": "https://vignette.wikia.nocookie.net/asphalt/images/2/22/A9_1.0_icon.png/revision/latest?cb=20180420125431",
+      "cover": "https://vignette.wikia.nocookie.net/asphalt/images/2/22/A9_1.0_icon.png/revision/latest?cb=20180420125431",
+      "description": "The ultimate arcade racing game with hypercars, drift mechanics, and stunning tracks. Race through beautiful locations around the world.",
+      "downloadLinks": [
+        { "label": "Download Asphalt 9", "url": "https://drive.google.com/file/d/1XOvQZJX4l89mEoOMtQb--fa3HykuFdp6/view" }
+      ]
+    },
+    {
+      "id": "nova-legacy",
+      "name": "Nova Legacy",
+      "publisher": "Gameloft",
+      "year": "2017",
+      "genres": ["Action", "Sci-Fi"],
+      "platforms": ["Mobile"],
+      "specialTags": [],
+      "icon": "https://img.apponic.com/125/125/83d608ebe7810b9a9977f4ff67b4a8e2.png",
+      "cover": "https://img.apponic.com/125/125/83d608ebe7810b9a9977f4ff67b4a8e2.png",
+      "description": "A sci-fi first-person shooter where you battle alien forces in a futuristic setting. Play as Kal Wardin, a veteran soldier called back to defend humanity.",
+      "downloadLinks": [
+        { "label": "Download Nova Legacy", "url": "https://liteapks.com/download/n-o-v-a-legacy-18241/1" }
+      ]
+    },
+    {
+      "id": "gno",
+      "name": "Gangstar New Orleans",
+      "publisher": "Gameloft",
+      "year": "2017",
+      "genres": ["Open World", "Action"],
+      "platforms": ["Mobile"],
+      "specialTags": ["Offline MOD"],
+      "icon": "https://cdn.mobygames.com/covers/9175155-gangstar-new-orleans-android-front-cover.png",
+      "cover": "https://cdn.mobygames.com/covers/9175155-gangstar-new-orleans-android-front-cover.png",
+      "description": "The largest open-world game on mobile, set in the vibrant city of New Orleans. Build your criminal empire with exciting story missions.",
+      "downloadLinks": [
+        { "label": "Download Gangstar New Orleans", "url": "#" }
+      ]
+    }
+  ]
+}
