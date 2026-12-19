@@ -1,0 +1,666 @@
+{
+  "pageSize": 10,
+  "slideshowTitle": "Game Slide Show (New)",
+  "site": {
+    "logo": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/goribercrackslogo.png",
+    "discord": "https://discord.gg/eqTFkDPyXE",
+    "android": "https://goribercracks.github.io/agames",
+    "gameRequest": "https://tally.so/r/7RrDpz",
+    "browserGames": "https://goribercracks.github.io/browsergames.html",
+    "pcTools": "https://goribercracks.github.io/pc.html",
+    "vault": "https://goribercracks.github.io/gvault1.html",
+    "facebook": "https://www.facebook.com/profile.php?id=61581322430615",
+    "pcGames": "https://goribercracks.github.io/wgames.html",
+    "logout": "https://goribercracks.github.io/",
+    "labels": {
+      "pcGames": "PC Games",
+      "androidGames": "Android Games",
+      "browserGames": "Browser Games",
+      "pcTools": "PC Tools",
+      "discord": "Discord",
+      "facebook": "Facebook",
+      "refresh": "Refresh",
+      "logout": "Log out",
+      "androidSection": "Android Section",
+      "gameRequest": "Game Request",
+      "vault": "Goriber Vault >",
+      "search": "Search games",
+      "download": "Download",
+      "close": "Close"
+    }
+  },
+  "sections": [
+    {
+      "group": "main",
+      "title": "PC Games"
+    },
+    {
+      "group": "controller",
+      "title": "Controller Required",
+      "subtitle": "These games require a gamepad or controller to play"
+    },
+    {
+      "group": "upcoming",
+      "title": "Upcoming Games",
+      "subtitle": "Coming soon to Goriber Cracks",
+      "dividerBefore": true
+    }
+  ],
+  "slideshow": ["gtavc", "nfsmw", "bully", "sleepingdogs", "maxpayne3"],
+  "games": [
+    {
+      "id": "vcop2",
+      "name": "Virtua Cop 2",
+      "publisher": "Sega",
+      "year": "1995",
+      "group": "main",
+      "tags": ["Arcade", "Shooter", "Light Gun"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/vcop2.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9a/Virtua_Cop_2_Cover.jpg/800px-Virtua_Cop_2_Cover.jpg",
+      "description": "A classic light gun arcade shooter developed by Sega. Step into the shoes of an elite police officer and take down criminals in fast-paced action stages.",
+      "downloadLinks": [
+        { "label": "Download Virtua Cop 2", "url": "https://drive.google.com/file/d/1KsdbFiL6h-Yhimm3t_FNF9GBmFHonfw9/view?usp=drivesdk" }
+      ]
+    },
+    {
+      "id": "houseofthe",
+      "name": "House of The Dead Collection",
+      "publisher": "Sega",
+      "year": "1996-2002",
+      "group": "main",
+      "tags": ["Arcade", "Shooter", "Horror", "Light Gun"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/houseofthe.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8e/House_of_the_Dead_2_Cover.png/800px-House_of_the_Dead_2_Cover.png",
+      "description": "A legendary light gun arcade shooter series. Fight through hordes of undead creatures in this classic horror shooter collection.",
+      "downloadLinks": [
+        { "label": "House of the Dead 1", "url": "https://drive.google.com/file/d/1OZAQMqqmeeFGs2YTCQxGoWEyDKYtKXL5/view" },
+        { "label": "House of the Dead 2", "url": "https://dri.me/1O2w2CXgPHWw0emeqTX2ygkrCNW3eB" },
+        { "label": "House of the Dead 3", "url": "https://dri.me/qhYU53Io3lVBhFjeMOC16kXSiXcvq8" }
+      ]
+    },
+    {
+      "id": "alienshooter",
+      "name": "Alien Shooter",
+      "publisher": "Sigma Team",
+      "year": "2003",
+      "group": "main",
+      "tags": ["Action", "Shooter", "Sci-Fi"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/alienshooter.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/vi/2/2b/Alien_Shooter_CD_cover.jpg",
+      "description": "A top-down sci-fi shooter where you battle hordes of alien creatures in a research facility overrun by monsters.",
+      "downloadLinks": [
+        { "label": "Download Alien Shooter", "url": "https://media.rawg.io/media/resize/1280/-/screenshots/78b/78b8ac91dc915973611ef64e91efc4e0.jpg" }
+      ]
+    },
+    {
+      "id": "roadrash",
+      "name": "Road Rash",
+      "publisher": "EA Sports",
+      "year": "1996",
+      "group": "main",
+      "tags": ["Racing", "Combat"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/roadrash.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/ru/0/0a/Road_Rash_3.jpg",
+      "description": "A classic motorcycle racing game with combat elements. Race through scenic routes while fighting rival bikers with chains and fists.",
+      "downloadLinks": [
+        { "label": "Download Road Rash", "url": "https://drive.google.com/file/d/15dMd52LMlMN104XoB_nWTIqrRHaeTOjD/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "win7defaultgames",
+      "name": "Windows 7 Default Games",
+      "publisher": "Microsoft",
+      "year": "2009",
+      "group": "main",
+      "tags": ["Classic", "Puzzle", "Cards"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/win7defaultgames.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/8/8c/Windows_7_games_screenshot.png",
+      "description": "The classic collection of Windows 7 default games including Solitaire, Minesweeper, Hearts, and more.",
+      "downloadLinks": [
+        { "label": "Play Windows 7 Games", "url": "https://win7games.com/#games" }
+      ]
+    },
+    {
+      "id": "igi1-2",
+      "name": "IGI Collection (1-2)",
+      "publisher": "Codemasters",
+      "year": "2000-2003",
+      "group": "main",
+      "tags": ["Action", "Stealth", "Shooter"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/igi1-2.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/ru/4/49/IGI_2_Covert_Strike.jpg",
+      "description": "A tactical first-person shooter series where you play as an IGI operative completing stealth and combat missions worldwide.",
+      "downloadLinks": [
+        { "label": "IGI 1", "url": "https://drive.google.com/file/d/1Lvaqrzksu-ojKJZG2idmmgFIJngTYF4A/view?usp=sharing" },
+        { "label": "IGI 2", "url": "https://drive.google.com/file/d/1NYK4hG-Q-ecTYp2Dh1etWS4jdmMF1tKd/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "spacecadet",
+      "name": "3D Pinball Space Cadet",
+      "publisher": "Microsoft",
+      "year": "1995",
+      "group": "main",
+      "tags": ["Classic", "Arcade", "Pinball"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/spacecadet.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/5/5a/3D_Pinball_Space_Cadet_screenshot.png",
+      "description": "The classic 3D Pinball game that came with Windows. Launch the ball, hit bumpers, and score big in this timeless arcade classic.",
+      "downloadLinks": [
+        { "label": "Download 3D Pinball", "url": "https://dri.me/p7SCDNVy14cT0IgavNuZW4aaW3yUtq" }
+      ]
+    },
+    {
+      "id": "gtabanglavc",
+      "name": "GTA Bangla Vice City",
+      "publisher": "Mod Community",
+      "year": "2006",
+      "group": "main",
+      "tags": ["Action", "Open World", "Mod"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/gtabanglavc.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Grand_Theft_Auto_Vice_City_cover.jpg/800px-Grand_Theft_Auto_Vice_City_cover.jpg",
+      "description": "A Bangladeshi mod of GTA Vice City with new storylines, characters, and locations based on Bangladesh culture.",
+      "downloadLinks": [
+        { "label": "Play GTA Bangla VC", "url": "https://goribercracks.weebly.com/gta-bangla-vice-city.html" }
+      ],
+      "extreme": {
+        "title": "GTA Vice City Extreme",
+        "description": "Remember Hridoy Khan, Minar, Balam Tracks? This is That Version (Extreme). Both versions have some differences; the first version is main, but that doesn't come with these tracks.",
+        "links": [
+          { "label": "Part 1", "url": "https://drive.google.com/file/d/1DYOzqPpgTatEIaHPYuZD-3W4S-0c27Ug/view?usp=sharing" },
+          { "label": "Part 2", "url": "https://drive.google.com/file/d/1DYOzqPpgTatEIaHPYuZD-3W4S-0c27Ug/view?usp=sharing" }
+        ]
+      }
+    },
+    {
+      "id": "cricket07",
+      "name": "Cricket 07",
+      "publisher": "EA Sports",
+      "year": "2006",
+      "group": "main",
+      "tags": ["Sports", "Cricket"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/cricket07.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/Cricket_07_Cover.jpg/800px-Cricket_07_Cover.jpg",
+      "description": "The iconic cricket simulation game by EA Sports. Play as your favorite team and compete in international cricket tournaments.",
+      "downloadLinks": [
+        { "label": "Download Cricket 07", "url": "https://dri.me/LQgu2xoEZynlmk0azJmApl49u29jzY" }
+      ]
+    },
+    {
+      "id": "hercules",
+      "name": "Disney Hercules Action Game",
+      "publisher": "Disney",
+      "year": "1997",
+      "group": "main",
+      "tags": ["Action", "Adventure", "Disney"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/hercules.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4b/Hercules_Action_Game.jpg/800px-Hercules_Action_Game.jpg",
+      "description": "An action-adventure game based on the Disney animated film. Fight mythical creatures and complete heroic tasks.",
+      "downloadLinks": [
+        { "label": "Download Hercules", "url": "https://dri.me/wrED0WMEPgAns7D9T369UAxCy4RwlL" }
+      ]
+    },
+    {
+      "id": "apacheair",
+      "name": "Apache Air Assault",
+      "publisher": "Activision",
+      "year": "2010",
+      "group": "main",
+      "tags": ["Simulation", "Combat", "Helicopter"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/apacheair.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/5/5a/Apache_Air_Assault_Cover.jpg/800px-Apache_Air_Assault_Cover.jpg",
+      "description": "A helicopter combat simulation where you pilot an Apache gunship through various war zones and missions.",
+      "downloadLinks": [
+        { "label": "Download Apache Air Assault", "url": "https://dri.me/P5aI8VBehWI3SwLWhWYnQ2oZMmnEba" }
+      ]
+    },
+    {
+      "id": "nfsmw",
+      "name": "NFS Most Wanted Black Edition",
+      "publisher": "EA Games",
+      "year": "2005",
+      "group": "main",
+      "tags": ["Racing", "Action", "Police Chase"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/nfsmw.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/98/Need_for_Speed_Most_Wanted_2005_Cover.jpg/800px-Need_for_Speed_Most_Wanted_2005_Cover.jpg",
+      "description": "The legendary racing game where you race through the city while evading the police and becoming the most wanted racer.",
+      "downloadLinks": [
+        { "label": "Download NFS Most Wanted", "url": "https://drive.google.com/file/d/1t-TS_yAfRYlJr1SVpfF4zn13Ka_C1k1w/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "maxpayne1",
+      "name": "Max Payne",
+      "publisher": "Rockstar Games",
+      "year": "2001",
+      "group": "main",
+      "tags": ["Action", "Shooter", "Noir"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/maxpayne1.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/1/14/Max_Payne_Cover.jpg/800px-Max_Payne_Cover.jpg",
+      "description": "A noir-style third-person shooter following the story of Max Payne, a detective seeking revenge for his family.",
+      "downloadLinks": [
+        { "label": "Download Max Payne", "url": "https://drive.google.com/file/d/1u_zK7IaFCRVl8hxQU2A9J_bEBxd5ZSSi/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "maxpayne2",
+      "name": "Max Payne 2",
+      "publisher": "Rockstar Games",
+      "year": "2003",
+      "group": "main",
+      "tags": ["Action", "Shooter", "Noir"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/maxpayne2.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Max_Payne_2_Cover.jpg/800px-Max_Payne_2_Cover.jpg",
+      "description": "The sequel continues the dark noir story with improved bullet-time mechanics and intense shootouts.",
+      "downloadLinks": [
+        { "label": "Download Max Payne 2", "url": "https://drive.google.com/file/d/1-4zP-X7wSOSGf3g-G-tPIU2VjGZ0FV8R/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "maxpayne3",
+      "name": "Max Payne 3",
+      "publisher": "Rockstar Games",
+      "year": "2012",
+      "group": "main",
+      "tags": ["Action", "Shooter", "Noir"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/maxpayne3.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Max_Payne_3_Cover.jpg/800px-Max_Payne_3_Cover.jpg",
+      "description": "The final chapter in the trilogy takes Max to Brazil for a gritty, action-packed conclusion to his story.",
+      "downloadLinks": [
+        { "label": "Download Max Payne 3", "url": "https://dri.me/vDX9qtz6nDx3ePFY8JPzkogU5geqTv" }
+      ]
+    },
+    {
+      "id": "rdr1",
+      "name": "Red Dead Redemption 1",
+      "publisher": "Rockstar Games",
+      "year": "2010",
+      "group": "main",
+      "tags": ["Action", "Open World", "Western"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/rdr1.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/9a/Red_Dead_Redemption_cover.jpg/800px-Red_Dead_Redemption_cover.jpg",
+      "description": "An open-world Western action-adventure following John Marston as he hunts down his former gang members.",
+      "downloadLinks": [
+        { "label": "Download RDR 1", "url": "https://dri.me/0nRM4Md8VrEWrftbUx4bI9tZ0SEGnA" }
+      ]
+    },
+    {
+      "id": "gtavc",
+      "name": "GTA Vice City",
+      "publisher": "Rockstar Games",
+      "year": "2002",
+      "group": "main",
+      "tags": ["Action", "Open World", "Crime"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/gtavc.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Grand_Theft_Auto_Vice_City_cover.jpg/800px-Grand_Theft_Auto_Vice_City_cover.jpg",
+      "description": "The iconic open-world crime game set in 1980s Miami. Build your criminal empire from the ground up.",
+      "downloadLinks": [
+        { "label": "Download GTA Vice City", "url": "https://drive.google.com/file/d/1lR5HTt08rZyqCAA_838_LqgSwIMnIB5b/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "gta3",
+      "name": "GTA 3",
+      "publisher": "Rockstar Games",
+      "year": "2001",
+      "group": "main",
+      "tags": ["Action", "Open World", "Crime"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/gta3.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/2/28/Grand_Theft_Auto_III_cover.jpg/800px-Grand_Theft_Auto_III_cover.jpg",
+      "description": "The game that revolutionized open-world gaming. Play as a criminal in Liberty City in this 3D classic.",
+      "downloadLinks": [
+        { "label": "Download GTA 3", "url": "https://drive.google.com/file/d/1q5h25bu3AQAVO5jQHVIoO4W3ieNeAEMu/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "gtavcstories",
+      "name": "GTA Vice City Stories",
+      "publisher": "Rockstar Games",
+      "year": "2006",
+      "group": "main",
+      "tags": ["Action", "Open World", "Crime"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/gtavcstories.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/2/2c/Grand_Theft_Auto_Vice_City_Stories_cover.jpg/800px-Grand_Theft_Auto_Vice_City_Stories_cover.jpg",
+      "description": "A prequel to GTA Vice City, following the story of Victor Vance in the criminal underworld of 1980s Vice City.",
+      "downloadLinks": [
+        { "label": "Download GTA Vice City Stories", "url": "https://drive.google.com/file/d/1ampW15wRt2KGzEhpUFEDWD94xqI8y0LT/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "gtasapng",
+      "name": "GTA San Andreas",
+      "publisher": "Rockstar Games",
+      "year": "2004",
+      "group": "main",
+      "tags": ["Action", "Open World", "Crime"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/gtasapng.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/7/74/Grand_Theft_Auto_San_Andreas_cover.jpg/800px-Grand_Theft_Auto_San_Andreas_cover.jpg",
+      "description": "The legendary open-world crime saga set in 1990s Los Santos, San Fierro, and Las Venturas.",
+      "downloadLinks": [
+        { "label": "Download GTA San Andreas", "url": "https://drive.google.com/file/d/1hI-cyW1CkjIpaZQQFuX8eUuNR0yIeJEx/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "gtalsc",
+      "name": "GTA Liberty City Stories",
+      "publisher": "Rockstar Games",
+      "year": "2005",
+      "group": "main",
+      "tags": ["Action", "Open World", "Crime"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/gtalsc.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/3/3b/Grand_Theft_Auto_Liberty_City_Stories_cover.jpg/800px-Grand_Theft_Auto_Liberty_City_Stories_cover.jpg",
+      "description": "A portable GTA experience set in Liberty City, following the story of Toni Cipriani in the mafia underworld.",
+      "downloadLinks": [
+        { "label": "Download GTA Liberty City Stories", "url": "https://drive.google.com/file/d/1E_Qi75wUOoC66RA3HhVr3xHNeTC6-7WG/view?usp=drive_link" }
+      ]
+    },
+    {
+      "id": "bully",
+      "name": "Bully Scholarship Edition",
+      "publisher": "Rockstar Games",
+      "year": "2006",
+      "group": "main",
+      "tags": ["Action", "Open World", "School"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/bully.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6c/Bully_Cover.jpg/800px-Bully_Cover.jpg",
+      "description": "An open-world action game set in a boarding school. Navigate school life while dealing with bullies and completing missions.",
+      "downloadLinks": [
+        { "label": "Download Bully", "url": "https://drive.google.com/file/d/1MdgNmJ8OQ1x8B7xtiBNGXNEjfxwyD4SL/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "sleepingdogs",
+      "name": "Sleeping Dogs",
+      "publisher": "Square Enix",
+      "year": "2012",
+      "group": "main",
+      "tags": ["Action", "Open World", "Fighting"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/sleepingdogs.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a2/Sleeping_Dogs_cover.jpg/800px-Sleeping_Dogs_cover.jpg",
+      "description": "An open-world action game set in Hong Kong. Play as an undercover cop infiltrating the Triad.",
+      "downloadLinks": [
+        { "label": "Download Sleeping Dogs", "url": "https://drive.google.com/file/d/1NR0NsNUqDUB8zQTc5f9TL2_IaTvf1Ghe/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "saintsrow3",
+      "name": "Saints Row The Third",
+      "publisher": "THQ",
+      "year": "2011",
+      "group": "main",
+      "tags": ["Action", "Open World", "Comedy"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/saintsrow3.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/9/96/Saints_Row_The_Third_cover.jpg/800px-Saints_Row_The_Third_cover.jpg",
+      "description": "An over-the-top open-world crime game with insane weapons, vehicles, and missions in the city of Steelport.",
+      "downloadLinks": [
+        { "label": "Download Saints Row The Third", "url": "https://drive.google.com/file/d/1mRd0FnYOy5ght9Hj3MJWsXQWo9PcOVZ8/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "nfshp2010",
+      "name": "NFS Hot Pursuit 2010",
+      "publisher": "EA Games",
+      "year": "2010",
+      "group": "main",
+      "tags": ["Racing", "Action", "Police"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/nfshp2010.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/Need_for_Speed_Hot_Pursuit_2010_Cover.jpg/800px-Need_for_Speed_Hot_Pursuit_2010_Cover.jpg",
+      "description": "A high-speed racing game where you can play as both racer and cop in intense pursuits.",
+      "downloadLinks": [
+        { "label": "Download NFS Hot Pursuit", "url": "https://drive.google.com/file/d/1Df_CwJkYtQjDwzWrzwXwm0xGqrviTxyG/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "nfsmw2012",
+      "name": "NFS Most Wanted 2012",
+      "publisher": "EA Games",
+      "year": "2012",
+      "group": "main",
+      "tags": ["Racing", "Action", "Police Chase"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/nfsmw2012.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/2/2e/Need_for_Speed_Most_Wanted_2012_Cover.jpg/800px-Need_for_Speed_Most_Wanted_2012_Cover.jpg",
+      "description": "A reboot of the Most Wanted franchise set in Fairhaven City with a focus on street racing and police chases.",
+      "downloadLinks": [
+        { "label": "Download NFS Most Wanted 2012", "url": "https://drive.google.com/file/d/1t-TS_yAfRYlJr1SVpfF4zn13Ka_C1k1w/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "burnoutparadise",
+      "name": "Burnout Paradise",
+      "publisher": "EA Games",
+      "year": "2008",
+      "group": "main",
+      "tags": ["Racing", "Open World", "Crash"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/burnoutparadise.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/2/2d/Burnout_Paradise_Cover.jpg/800px-Burnout_Paradise_Cover.jpg",
+      "description": "A racing game set in Paradise City with open-world exploration and physics-defying crashes.",
+      "downloadLinks": [
+        { "label": "Download Burnout Paradise", "url": "https://dri.me/wtaomlY5OCikKfly5vZq5aop621g86" }
+      ]
+    },
+    {
+      "id": "blasphemous",
+      "name": "Blasphemous",
+      "publisher": "Team17",
+      "year": "2019",
+      "group": "main",
+      "tags": ["Action", "Platformer", "Dark Fantasy"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/blasphemous.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Blasphemous_cover_art.jpg/800px-Blasphemous_cover_art.jpg",
+      "description": "A dark gothic action-platformer where you play as The Penitent One in a cursed land.",
+      "downloadLinks": [
+        { "label": "Download Blasphemous", "url": "https://drive.google.com/file/d/1A6xD3BL3B_HaoCQKpcZBEv8p9hRn8G_l/view" }
+      ]
+    },
+    {
+      "id": "GTAbackstabbersblues",
+      "name": "GTA Backstabbers Blues",
+      "publisher": "Mod Community",
+      "year": "2006",
+      "group": "main",
+      "tags": ["Action", "Open World", "Mod"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/GTAbackstabbersblues.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8d/Grand_Theft_Auto_Vice_City_cover.jpg/800px-Grand_Theft_Auto_Vice_City_cover.jpg",
+      "description": "A GTA mod that adds new storylines and characters with a focus on betrayal and crime.",
+      "downloadLinks": [
+        { "label": "Download GTA Backstabbers Blues", "url": "https://dri.me/eSi1XxggsbpjYVMkRkJENrFvy1DOsn" }
+      ]
+    },
+    {
+      "id": "midnightclub2",
+      "name": "Midnight Club 2",
+      "publisher": "Rockstar Games",
+      "year": "2003",
+      "group": "main",
+      "tags": ["Racing", "Street Racing"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/midnightclub2.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/1/10/Midnight_Club_2_Cover.jpg/800px-Midnight_Club_2_Cover.jpg",
+      "description": "A street racing game set in various world cities with fast-paced illegal races and customization.",
+      "downloadLinks": [
+        { "label": "Download Midnight Club 2", "url": "https://dri.me/Pxaz9e5qgD3TPz2zeXlBc9GSjWlsuz" }
+      ]
+    },
+    {
+      "id": "pop3d",
+      "name": "Prince of Persia 3D",
+      "publisher": "Ubisoft",
+      "year": "1999",
+      "group": "main",
+      "tags": ["Action", "Adventure", "Platformer"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/pop3d.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/0/0c/Prince_of_Persia_3D_Cover.jpg/800px-Prince_of_Persia_3D_Cover.jpg",
+      "description": "A 3D action-adventure game in the Prince of Persia series with platforming and combat elements.",
+      "downloadLinks": [
+        { "label": "Download Prince of Persia 3D", "url": "https://www.playbook.com/s/goribercracks/53R863ojbEsq8cS27djmEEpE?assetToken=zyeR1DyTACgX6eEe5t554bo5" }
+      ]
+    },
+    {
+      "id": "nfscarbon",
+      "name": "NFS Carbon",
+      "publisher": "EA Games",
+      "year": "2006",
+      "group": "main",
+      "tags": ["Racing", "Tuner", "Police"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/nfscarbon.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/6/65/Need_for_Speed_Carbon_Cover.jpg/800px-Need_for_Speed_Carbon_Cover.jpg",
+      "description": "A racing game focused on canyon duels and territory control in the city of Carbon.",
+      "downloadLinks": [
+        { "label": "Download NFS Carbon", "url": "#" }
+      ]
+    },
+    {
+      "id": "PES16",
+      "name": "PES 16",
+      "publisher": "Konami",
+      "year": "2015",
+      "group": "controller",
+      "tags": ["Sports", "Football"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/PES16.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/6/64/Pro_Evolution_Soccer_2016_Cover.jpg/800px-Pro_Evolution_Soccer_2016_Cover.jpg",
+      "description": "The Pro Evolution Soccer 2016 game with realistic football gameplay and updated teams.",
+      "downloadLinks": [
+        { "label": "Download PES 16", "url": "https://dri.me/Q3tRlFAQXgb8Cwjl7gzdz1VkC34xMM" }
+      ]
+    },
+    {
+      "id": "pes06",
+      "name": "PES 06",
+      "publisher": "Konami",
+      "year": "2005",
+      "group": "controller",
+      "tags": ["Sports", "Football"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/pes06.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/e/ef/Pro_Evolution_Soccer_6_Cover.jpg/800px-Pro_Evolution_Soccer_6_Cover.jpg",
+      "description": "The Pro Evolution Soccer 2006 game, a classic football simulation with iconic players.",
+      "downloadLinks": [
+        { "label": "Download PES 06", "url": "https://drive.google.com/file/d/1N2MzoqYFX1S5oW2rhMTeVTtfJ6hJOe2T/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "fifa15",
+      "name": "FIFA 15",
+      "publisher": "EA Sports",
+      "year": "2014",
+      "group": "controller",
+      "tags": ["Sports", "Football"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/fifa15.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/0/03/FIFA_15_Cover.jpg/800px-FIFA_15_Cover.jpg",
+      "description": "The EA Sports FIFA 2015 game with realistic football gameplay and authentic teams.",
+      "downloadLinks": [
+        { "label": "Download FIFA 15", "url": "#" }
+      ]
+    },
+    {
+      "id": "mortalkombat9",
+      "name": "Mortal Kombat 9",
+      "publisher": "NetherRealm",
+      "year": "2011",
+      "group": "controller",
+      "tags": ["Fighting", "Arcade"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/mortalkombat9.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/Mortal_Kombat_2011_Cover.jpg/800px-Mortal_Kombat_2011_Cover.jpg",
+      "description": "The 2011 reboot of Mortal Kombat with classic characters and brutal fatalities.",
+      "downloadLinks": [
+        { "label": "Download Mortal Kombat 9", "url": "https://drive.google.com/file/d/1xUc_dFEc8c5vsaPP-nn_DKZQRX6LGeGt/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "SFxTEKKEN",
+      "name": "Street Fighter X Tekken",
+      "publisher": "Capcom",
+      "year": "2012",
+      "group": "controller",
+      "tags": ["Fighting", "Arcade", "Crossover"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/SFxTEKKEN.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/1/18/Street_Fighter_X_Tekken_Cover.jpg/800px-Street_Fighter_X_Tekken_Cover.jpg",
+      "description": "A crossover fighting game between the Street Fighter and Tekken franchises.",
+      "downloadLinks": [
+        { "label": "Download Street Fighter X Tekken", "url": "https://drive.google.com/file/d/1UHtsusdGvG-KRd4BQYfde9idFuoFHNzY/view?usp=sharing" }
+      ]
+    },
+    {
+      "id": "Mugen",
+      "name": "M.U.G.E.N",
+      "publisher": "Open Source",
+      "year": "1999",
+      "group": "controller",
+      "tags": ["Fighting", "Custom", "Arcade"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/Mugen.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/4/45/M.U.G.E.N_Logo.png/800px-M.U.G.E.N_Logo.png",
+      "description": "M.U.G.E.N is a freeware 2D fighting game engine that allows users to create and customize their own fighting games using characters from various franchises.",
+      "downloadLinks": [
+        { "label": "Download M.U.G.E.N", "url": "https://dri.me/g0sUZr50uIeqSPM2xrhcuWrKHjWT3I" },
+        { "label": "Characters (MUGEN Archive)", "url": "https://mugenarchive.com/forums/downloads.php?do=cat&id=1-characters" }
+      ]
+    },
+    {
+      "id": "bombsquad",
+      "name": "Bomb Squad PC",
+      "publisher": "Eric Froemling",
+      "year": "2016",
+      "group": "controller",
+      "tags": ["Action", "Party", "Multiplayer"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/bombsquad.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/6/6b/Blasphemous_cover_art.jpg/800px-Blasphemous_cover_art.jpg",
+      "description": "A multiplayer party game with explosive battles, various game modes, and physics-based combat.",
+      "downloadLinks": [
+        { "label": "Download Bomb Squad", "url": "https://dri.me/Sy5qvZUli4xOcMiVunQnNSYg0L374O" }
+      ]
+    },
+    {
+      "id": "SF4",
+      "name": "Street Fighter 4",
+      "publisher": "Capcom",
+      "year": "2008",
+      "group": "upcoming",
+      "tags": ["Fighting", "Arcade"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/SF4.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/a/a4/Street_Fighter_IV_Cover.jpg/800px-Street_Fighter_IV_Cover.jpg",
+      "description": "The Street Fighter 4 game with iconic characters and deep fighting mechanics.",
+      "downloadLinks": [
+        { "label": "Download Street Fighter 4", "url": "#" }
+      ]
+    },
+    {
+      "id": "GTA4",
+      "name": "GTA 4",
+      "publisher": "Rockstar Games",
+      "year": "2008",
+      "group": "upcoming",
+      "tags": ["Action", "Open World", "Crime"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/GTA4.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/6/69/Grand_Theft_Auto_IV_cover.jpg/800px-Grand_Theft_Auto_IV_cover.jpg",
+      "description": "The open-world crime game set in Liberty City with a new engine and dark story.",
+      "downloadLinks": [
+        { "label": "Download GTA 4", "url": "#" }
+      ]
+    },
+    {
+      "id": "Masseffect",
+      "name": "Mass Effect",
+      "publisher": "BioWare",
+      "year": "2007",
+      "group": "upcoming",
+      "tags": ["RPG", "Sci-Fi", "Action"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/Masseffect.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/1/1d/Mass_Effect_cover.jpg/800px-Mass_Effect_cover.jpg",
+      "description": "An epic sci-fi RPG where you command the Normandy and save the galaxy from the Reapers.",
+      "downloadLinks": [
+        { "label": "Download Mass Effect", "url": "#" }
+      ]
+    },
+    {
+      "id": "Xmenorigins",
+      "name": "X-Men Origins: Wolverine",
+      "publisher": "Activision",
+      "year": "2009",
+      "group": "upcoming",
+      "tags": ["Action", "Adventure", "Marvel"],
+      "poster": "https://raw.githubusercontent.com/goribercracks/goribercracks.github.io/main/images/Xmenorigins.png",
+      "cover": "https://upload.wikimedia.org/wikipedia/en/thumb/1/18/X-Men_Origins_Wolverine_cover.jpg/800px-X-Men_Origins_Wolverine_cover.jpg",
+      "description": "An action game based on the X-Men Origins: Wolverine movie.",
+      "downloadLinks": [
+        { "label": "Download X-Men Origins", "url": "#" }
+      ]
+    }
+  ]
+}
