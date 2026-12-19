@@ -1032,6 +1032,60 @@
 
     </section>
 
+    <!-- ─── MOBILE / DESKTOP LOGIN ROUTER ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            var MOBILE_URL  = 'https://goribercracks.github.io/agames';
+            var DESKTOP_URL = 'https://goribercracks.github.io/wgames';
+
+            /*
+             * Mobile / Desktop detection:
+             *  - Uses navigator.userAgentData.mobile when available (Chrome/Edge).
+             *    This flag respects "Request desktop site" → correctly returns false.
+             *  - Falls back to classic UA sniffing otherwise.
+             *  - iPad is intentionally NOT matched:
+             *      iPadOS 13+ reports a Macintosh UA with no "Mobile" token,
+             *      so iPads go to the desktop URL, as required.
+             *  - Android tablets (no "Mobile" token) also go to desktop,
+             *    matching the iPad behaviour.
+             */
+            function isMobileClient() {
+                if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+                    return navigator.userAgentData.mobile;
+                }
+                var ua = navigator.userAgent || '';
+                return /Mobile|iPhone|iPod|Windows Phone|BlackBerry|IEMobile|Opera Mini|Opera Mobi|webOS/i.test(ua);
+            }
+
+            function updateLoginHref() {
+                var link = document.getElementById('login-link');
+                if (!link) return;
+                link.href = isMobileClient() ? MOBILE_URL : DESKTOP_URL;
+            }
+
+            // Set correct href as soon as the DOM node exists
+            updateLoginHref();
+
+            // Re-check on resize / orientation change
+            // (handles users toggling "Request desktop site" without a reload)
+            var t;
+            window.addEventListener('resize', function () {
+                clearTimeout(t);
+                t = setTimeout(updateLoginHref, 250);
+            }, { passive: true });
+
+            // Safety net: recompute right before navigation so the URL is always correct
+            var loginLink = document.getElementById('login-link');
+            if (loginLink) {
+                ['pointerdown', 'mouseenter', 'focus', 'click'].forEach(function (evt) {
+                    loginLink.addEventListener(evt, updateLoginHref, { passive: true });
+                });
+            }
+        })();
+    </script>
+
     <!-- ─── HIDDEN SEO TEXT ─── -->
     <div class="seo-hidden" aria-hidden="true">
         <h1>Goriber Cracks – Your Retro Gaming Destination</h1>
@@ -1208,7 +1262,7 @@
 
     <!-- ─── CHAT BOT ─── -->
     <div class="chat-icon" id="chatIcon">
-        <img class="messenger-icon" src="https://img.icons8.com/fluency-systems-regular/48/facebook-messenger.png" alt="Messenger" />
+        <img class="messenger-icon" src="https://img.icons8.com/liquid-glass/48/chat-message.png" alt="Messenger" />
         <span class="tooltip">Chat with Goriber Bot</span>
     </div>
 
