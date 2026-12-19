@@ -1,0 +1,2158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Goriber Cracks - PC Games</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        /* ─── RESET ─── */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg: #0d0d0d;
+            --surface: #151515;
+            --surface-2: #1a1a1a;
+            --card: #171717;
+            --accent: #5e17eb;
+            --accent-2: #7a3cf0;
+            --text: #ffffff;
+            --muted: #b0b0b0;
+            --dim: #888888;
+            --line: rgba(255, 255, 255, 0.08);
+            --line-strong: rgba(255, 255, 255, 0.16);
+        }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 0;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        body.no-scroll { overflow: hidden; }
+
+        img { display: block; max-width: 100%; }
+        button { font-family: inherit; }
+        [hidden] { display: none !important; }
+
+        /* ─── PASSWORD OVERLAY ─── */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: #171717;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: calc(24px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+            z-index: 999999;
+            transition: opacity 0.5s ease;
+        }
+
+        #overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .overlay-box {
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+        }
+
+        .overlay-box h2 {
+            font-weight: 600;
+            font-size: 1.45rem;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .pw-field {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .pw-field input {
+            width: 100%;
+            height: 52px;
+            padding: 0 50px 0 16px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #fff;
+            background: #1c1c1c;
+            border: 1px solid #2e2e2e;
+            border-radius: 14px;
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .pw-field input::placeholder { color: #666; }
+
+        .pw-field input:focus {
+            border-color: var(--accent);
+            background: #202020;
+        }
+
+        .pw-toggle {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #888;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .pw-toggle:active { color: #fff; }
+
+        .overlay-box .btn {
+            width: 100%;
+            height: 52px;
+            border: none;
+            border-radius: 14px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .overlay-box .btn:active { background: var(--accent-2); }
+
+        .overlay-box .error {
+            color: #f55;
+            display: none;
+            margin-top: 14px;
+            font-size: 0.85rem;
+        }
+
+        .loading-view { display: none; }
+
+        .loading-view .loader-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .loading-view .loader-wrap .label {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: #ddd;
+        }
+
+        .loading-view .loader-wrap .label strong {
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ─── HEADER (plain logo, no box) ─── */
+        .site-header {
+            width: 100%;
+            padding: calc(0.65rem + env(safe-area-inset-top)) 0.9rem 0.65rem;
+            background: rgba(13, 13, 13, 0.96);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr) 42px;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-icon-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            color: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .header-icon-btn:active {
+            background: #222;
+            border-color: var(--accent);
+            color: #fff;
+            transform: scale(0.96);
+        }
+
+        .header-logo-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .site-header .logo {
+            max-height: 40px;
+            width: auto;
+            display: block;
+            border: none;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .sidebar-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 280px;
+            max-width: 84vw;
+            background: #141414;
+            border-right: 1px solid var(--line-strong);
+            z-index: 1200;
+            transform: translateX(-105%);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            padding: calc(14px + env(safe-area-inset-top)) 0 calc(16px + env(safe-area-inset-bottom));
+            box-shadow: 20px 0 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .sidebar.open { transform: translateX(0); }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .sidebar-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            background: #1c1c1c;
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .sidebar-close:active {
+            background: #262626;
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 10px 0;
+            gap: 4px;
+            overflow-y: auto;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: #c8c8c8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .sidebar-link i {
+            width: 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #9a9a9a;
+        }
+
+        .sidebar-link:active {
+            background: #1e1e1e;
+            color: #fff;
+        }
+
+        .sidebar-link.active {
+            background: rgba(94, 23, 235, 0.16);
+            border-color: rgba(94, 23, 235, 0.45);
+            color: #fff;
+        }
+
+        .sidebar-link.active i { color: #c084fc; }
+
+        .sidebar-divider {
+            height: 1px;
+            background: var(--line);
+            margin: 8px 6px;
+        }
+
+        /* ─── MAIN CONTENT ─── */
+        #page-content { display: none; }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 14px 14px calc(40px + env(safe-area-inset-bottom));
+        }
+
+        /* ─── TOP ACTION ROW ─── */
+        .top-action-row {
+            display: grid;
+            grid-template-columns: minmax(150px, 1fr) minmax(0, 2.2fr) minmax(150px, 1fr);
+            gap: 14px;
+            align-items: stretch;
+            margin-bottom: 22px;
+        }
+
+        .action-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 44px;
+            padding: 9px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--line-strong);
+            background: #181818;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            line-height: 1.2;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .action-btn i { font-size: 0.78rem; }
+
+        .action-btn:active {
+            background: #222;
+            border-color: var(--accent);
+            transform: scale(0.98);
+        }
+
+        /* ─── SLIDESHOW ─── */
+        .slideshow-box {
+            position: relative;
+            background: #141414;
+            border: 1px solid var(--line-strong);
+            border-radius: 20px;
+            padding: 12px;
+            min-height: 152px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .slideshow-header {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #cfcfcf;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+
+        .slideshow-viewport {
+            position: relative;
+            flex: 1;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #1e1e1e;
+            min-height: 84px;
+            display: flex;
+            align-items: flex-end;
+            cursor: pointer;
+        }
+
+        .slideshow-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.72;
+        }
+
+        .slideshow-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding: 10px 12px;
+            background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.86) 100%);
+        }
+
+        .slideshow-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        .slideshow-sub {
+            font-size: 0.65rem;
+            color: #c7c7c7;
+            margin-top: 2px;
+        }
+
+        .slideshow-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 8px;
+            gap: 8px;
+        }
+
+        .slideshow-controls button {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid #2e2e2e;
+            background: #1c1c1c;
+            color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            cursor: pointer;
+        }
+
+        .slideshow-controls button:active {
+            background: #262626;
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .slideshow-dots {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .slideshow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #3a3a3a;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .slideshow-dot.active {
+            background: var(--accent);
+            width: 16px;
+            border-radius: 10px;
+        }
+
+        /* ─── SECTION TITLES ─── */
+        .section-block { margin-bottom: 0.6rem; }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: #fff;
+        }
+
+        .section-sub {
+            color: #999;
+            margin-bottom: 0.9rem;
+            font-size: 0.8rem;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin: 1.8rem 0 1.2rem;
+        }
+
+        /* ─── GAMES GRID (5 per line) ─── */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 1.25rem 1rem;
+            margin: 0 0 1rem;
+            scroll-margin-top: 74px;
+        }
+
+        .game-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            padding: 0;
+            text-align: center;
+            cursor: pointer;
+            color: inherit;
+            transition: transform 0.12s ease;
+        }
+
+        .game-card:active { transform: scale(0.96); }
+
+        .game-icon-wrap {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #1c1c1c;
+            border: 1px solid var(--line-strong);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .game-card .game-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .game-name {
+            width: 100%;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            background: transparent;
+            border: none;
+            padding: 0 2px;
+        }
+
+        .game-desc {
+            font-size: 0.62rem;
+            color: var(--dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        .game-card.hidden { display: none; }
+
+        .game-card.search-highlight .game-icon-wrap {
+            border-color: var(--accent);
+            box-shadow: 0 0 28px rgba(94, 23, 235, 0.6);
+        }
+
+        /* ─── PAGINATION ─── */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 0 1.6rem;
+            scroll-margin-top: 80px;
+        }
+
+        .page-btn {
+            min-width: 36px;
+            height: 36px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid var(--line-strong);
+            background: #161616;
+            color: #ccc;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        }
+
+        .page-btn:active { transform: scale(0.95); }
+
+        .page-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(94, 23, 235, 0.35);
+        }
+
+        .page-btn.page-nav:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-btn i { font-size: 0.7rem; }
+
+        /* ─── NO RESULTS ─── */
+        .no-results {
+            display: none;
+            text-align: center;
+            color: #555;
+            font-size: 0.95rem;
+            font-weight: 500;
+            width: 100%;
+            padding: 30px 20px;
+        }
+
+        .no-results.show { display: block; }
+
+        /* ─── VAULT BUTTON ─── */
+        .vault-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #222222;
+            border-radius: 6px;
+            padding: 18px 0;
+            width: 100%;
+            margin-top: 1.8rem;
+        }
+
+        .hacker-btn {
+            position: relative;
+            padding: 14px 28px;
+            background: linear-gradient(45deg, #5e17eb, #7b3ff2);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 20px rgba(94, 23, 235, 0.4);
+            font-family: "Courier New", monospace;
+            text-decoration: none;
+            display: inline-block;
+            user-select: none;
+            white-space: nowrap;
+            color: inherit;
+        }
+
+        .hacker-btn .hacker-text {
+            position: relative;
+            z-index: 3;
+            color: #d4b0ff;
+            font-family: "Courier New", monospace;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 4px rgba(94, 23, 235, 0.6));
+        }
+
+        .hacker-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 15px rgba(20, 5, 40, 0.4);
+        }
+
+        /* ─── TOP-RIGHT SEARCH POPUP ─── */
+        .search-popup {
+            position: fixed;
+            top: calc(62px + env(safe-area-inset-top));
+            right: 12px;
+            left: auto;
+            bottom: auto;
+            width: min(360px, calc(100vw - 24px));
+            background: #161616;
+            border: 1px solid var(--line-strong);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-10px) scale(0.96);
+            transform-origin: top right;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1150;
+        }
+
+        .search-popup.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+        }
+
+        .search-popup-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 0 2px;
+        }
+
+        .search-popup-header span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #bbb;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .search-popup-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: none;
+            background: transparent;
+            color: #888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .search-popup-close:active {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+
+        .search-input-row {
+            position: relative;
+        }
+
+        .search-input-row .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+            font-size: 0.8rem;
+            pointer-events: none;
+        }
+
+        .search-popup input {
+            width: 100%;
+            height: 42px;
+            padding: 0 14px 0 34px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: #1f1f1f;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .search-popup input::placeholder { color: #666; font-weight: 400; }
+
+        .search-popup input:focus {
+            border-color: var(--accent);
+            background: #232323;
+        }
+
+        .search-results {
+            margin-top: 10px;
+            max-height: 260px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            margin-bottom: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .search-result-item:active { background: rgba(255, 255, 255, 0.1); }
+
+        .search-result-item img {
+            width: 36px;
+            height: 36px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .search-result-item .game-name {
+            color: #e0e0e0;
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-align: left;
+            white-space: normal;
+            line-height: 1.25;
+        }
+
+        .search-no-results {
+            color: #777;
+            font-size: 0.78rem;
+            padding: 8px 0;
+            text-align: center;
+        }
+
+        /* ─── GAME DETAIL MODAL (no blur) ─── */
+        .game-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            background: rgba(0, 0, 0, 0.94);
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        .game-modal.active { display: flex; }
+
+        .game-modal-content {
+            background: var(--surface-2);
+            border-radius: 22px;
+            max-width: 640px;
+            width: 100%;
+            max-height: 88vh;
+            max-height: 88dvh;
+            overflow-y: auto;
+            border: 1px solid var(--line);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            animation: modalPop 0.22s ease;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(14px) scale(0.97); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .game-modal-content::-webkit-scrollbar { width: 4px; }
+        .game-modal-content::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        .game-modal-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: rgba(0, 0, 0, 0.65);
+            border: none;
+            color: #fff;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .game-modal-close:active { background: rgba(255, 255, 255, 0.15); }
+
+        .game-modal-body {
+            padding: 0 18px calc(18px + env(safe-area-inset-bottom));
+            overflow-y: auto;
+        }
+
+        .game-modal-cover {
+            position: relative;
+            height: 160px;
+            margin: 0 -18px;
+            background: #111;
+            overflow: hidden;
+        }
+
+        .game-modal-cover .cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .game-modal-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(26, 26, 26, 0) 40%, var(--surface-2) 100%);
+            pointer-events: none;
+        }
+
+        .poster-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            margin-top: -38px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .poster-row .poster {
+            width: 86px;
+            height: 116px;
+            flex: 0 0 86px;
+            aspect-ratio: 2 / 3;
+            border-radius: 14px;
+            object-fit: cover;
+            border: 3px solid var(--surface-2);
+            background: #2a2a2a;
+            display: block;
+        }
+
+        .poster-row .info {
+            flex: 1;
+            min-width: 0;
+            padding-top: 42px;
+            padding-bottom: 2px;
+        }
+
+        .poster-row .info h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 0.15rem;
+            word-break: break-word;
+        }
+
+        .poster-row .info .sub {
+            color: var(--dim);
+            font-size: 0.7rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .poster-row .info .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .poster-row .info .tags span {
+            font-size: 0.58rem;
+            background: rgba(94, 23, 235, 0.2);
+            padding: 2px 7px;
+            border-radius: 20px;
+            border: 1px solid rgba(94, 23, 235, 0.3);
+            color: #c084fc;
+        }
+
+        .description {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+        }
+
+        .download-section {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .dl-label {
+            font-size: 0.62rem;
+            color: var(--dim);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .download-btn-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 42px;
+            padding: 0 18px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        .download-btn:active {
+            background: var(--accent-2);
+            transform: scale(0.98);
+        }
+
+        .close-modal-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            height: 42px;
+            margin-top: 12px;
+            border-radius: 12px;
+            background: transparent;
+            border: 1px solid #2a2a2a;
+            color: #888;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+        }
+
+        .close-modal-btn:active {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+        }
+
+        .extreme-section {
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--line);
+        }
+
+        .extreme-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.25rem;
+        }
+
+        .extreme-desc {
+            font-size: 0.75rem;
+            color: #b0b0b0;
+            line-height: 1.5;
+            margin-bottom: 0.55rem;
+        }
+
+        .extreme-dl-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .extreme-dl {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 10px;
+            background: #2a2a2a;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.7rem;
+            border: 1px solid var(--line);
+        }
+
+        .extreme-dl:active {
+            background: #3a3a3a;
+            border-color: var(--accent);
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 1024px) {
+            .games-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 860px) {
+            .top-action-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .action-col {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .action-col .action-btn {
+                flex: 1 1 calc(50% - 5px);
+            }
+
+            .action-col.center { order: -1; }
+            .slideshow-box { min-height: 140px; }
+            .games-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 640px) {
+            .container { padding: 10px 10px calc(30px + env(safe-area-inset-bottom)); }
+            .site-header .logo { max-height: 32px; }
+            .section-title { font-size: 1.15rem; }
+            .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.8rem; }
+            .game-name { font-size: 0.74rem; }
+            .game-desc { font-size: 0.58rem; }
+
+            .action-btn { font-size: 0.74rem; min-height: 40px; padding: 8px 10px; }
+            .slideshow-title { font-size: 0.84rem; }
+
+            .page-btn { min-width: 32px; height: 32px; font-size: 0.72rem; }
+
+            .game-modal-body { padding: 0 14px calc(14px + env(safe-area-inset-bottom)); }
+            .game-modal-cover { height: 135px; margin: 0 -14px; }
+            .poster-row {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                margin-top: -34px;
+            }
+            .poster-row .poster { width: 86px; height: 116px; flex: 0 0 86px; }
+            .poster-row .info { padding-top: 8px; }
+            .poster-row .info .tags { justify-content: center; }
+            .download-btn { width: 100%; }
+        }
+
+        @media (max-width: 400px) {
+            .site-header {
+                grid-template-columns: 38px minmax(0, 1fr) 38px;
+            }
+            .header-icon-btn { width: 38px; height: 38px; font-size: 0.9rem; }
+            .site-header .logo { max-height: 28px; }
+            .game-name { font-size: 0.7rem; }
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #0d0d0d; }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+    <!-- ─── PASSWORD OVERLAY ─── -->
+    <div id="overlay">
+        <div class="overlay-box">
+            <form id="prompt-view" autocomplete="off" novalidate>
+                <h2>Enter Password</h2>
+                <div class="pw-field">
+                    <input
+                        type="password"
+                        id="pw-input"
+                        placeholder="Password"
+                        inputmode="text"
+                        autocapitalize="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        enterkeyhint="go"
+                    />
+                    <button type="button" class="pw-toggle" id="pw-toggle" aria-label="Show password">
+                        <i class="fas fa-eye" id="pw-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <button type="submit" class="btn" id="unlock-btn">Unlock</button>
+                <p class="error" id="error-msg">Wrong password. Try again.</p>
+            </form>
+
+            <div class="loading-view" id="loading-view">
+                <div class="loader-wrap">
+                    <div class="spinner"></div>
+                    <p class="label"><strong>Logging in…</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── HEADER (plain logo, no box) ─── -->
+    <header class="site-header">
+        <button class="header-icon-btn" id="menuBtn" type="button" aria-label="Open menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <div class="header-logo-wrap">
+            <img
+                id="headerLogo"
+                class="logo"
+                src=""
+                alt="Goriber Cracks Logo"
+            />
+        </div>
+
+        <button class="header-icon-btn" id="topSearchBtn" type="button" aria-label="Search games">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+    </header>
+
+    <!-- ─── SIDEBAR ─── -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <aside class="sidebar" id="sidebarDrawer" aria-label="Sidebar navigation">
+        <div class="sidebar-header">
+            <span class="sidebar-title" id="sidebarTitle">Menu</span>
+            <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a id="navPc" href="#" class="sidebar-link active">
+                <i class="fas fa-desktop" aria-hidden="true"></i>
+                <span id="navPcText">PC Games</span>
+            </a>
+
+            <a id="navAndroid" href="#" class="sidebar-link">
+                <i class="fas fa-mobile-screen-button" aria-hidden="true"></i>
+                <span id="navAndroidText">Android Games</span>
+            </a>
+
+            <a id="navBrowser" href="#" class="sidebar-link">
+                <i class="fas fa-gamepad" aria-hidden="true"></i>
+                <span id="navBrowserText">Browser Games</span>
+            </a>
+
+            <a id="navPcTools" href="#" class="sidebar-link">
+                <i class="fas fa-toolbox" aria-hidden="true"></i>
+                <span id="navPcToolsText">PC Tools</span>
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <a id="navDiscord" href="#" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+                <i class="fab fa-discord" aria-hidden="true"></i>
+                <span id="navDiscordText">Discord</span>
+            </a>
+
+            <a id="navFacebook" href="#" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+                <i class="fab fa-facebook" aria-hidden="true"></i>
+                <span id="navFacebookText">Facebook</span>
+            </a>
+
+            <div class="sidebar-divider"></div>
+
+            <button class="sidebar-link" id="sidebarRefresh" type="button">
+                <i class="fas fa-rotate-right" aria-hidden="true"></i>
+                <span id="navRefreshText">Refresh</span>
+            </button>
+
+            <a id="navLogout" href="#" class="sidebar-link">
+                <i class="fas fa-right-from-bracket" aria-hidden="true"></i>
+                <span id="navLogoutText">Log out</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- ─── SEARCH POPUP ─── -->
+    <div class="search-popup" id="searchPopup" role="dialog" aria-label="Search games">
+        <div class="search-popup-header">
+            <span id="searchPopupTitle">Search games</span>
+            <button class="search-popup-close" id="searchCloseBtn" type="button" aria-label="Close search">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
+
+        <div class="search-input-row">
+            <i class="fas fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input type="search" id="searchInputDock" placeholder="Search games..." autocomplete="off" />
+        </div>
+
+        <div class="search-results" id="searchResultsDock"></div>
+    </div>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <div id="page-content">
+        <div class="container">
+
+            <!-- TOP ACTION ROW -->
+            <div class="top-action-row">
+                <div class="action-col">
+                    <a class="action-btn" id="btnDiscord" href="#" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-discord" aria-hidden="true"></i>
+                        <span id="btnDiscordText">Discord</span>
+                    </a>
+                    <a class="action-btn" id="btnAndroid" href="#">
+                        <span id="btnAndroidText">Android Section</span>
+                        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="action-col center">
+                    <div class="slideshow-box">
+                        <div class="slideshow-header" id="slideshowHeader">Game Slide Show (New)</div>
+                        <div class="slideshow-viewport" id="slideshowViewport"></div>
+                        <div class="slideshow-controls">
+                            <button id="slidePrev" type="button" aria-label="Previous slide">
+                                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                            </button>
+                            <div class="slideshow-dots" id="slideshowDots"></div>
+                            <button id="slideNext" type="button" aria-label="Next slide">
+                                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-col">
+                    <a class="action-btn" id="btnRequest" href="#" target="_blank" rel="noopener noreferrer">
+                        <span id="btnRequestText">Game Request</span>
+                    </a>
+                    <a class="action-btn" id="btnBrowser" href="#">
+                        <span id="btnBrowserText">Browser Games</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- DYNAMIC SECTIONS CONTAINER -->
+            <div id="sectionsContainer"></div>
+
+            <!-- VAULT -->
+            <div class="vault-section">
+                <a id="btnVault" href="#" class="hacker-btn">
+                    <span class="hacker-text" id="btnVaultText">Goriber Vault &gt;</span>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ─── GAME DETAIL MODAL ─── -->
+    <div class="game-modal" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="game-modal-content">
+            <button class="game-modal-close" id="modalCloseBtn" type="button" aria-label="Close">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+            </button>
+
+            <div class="game-modal-body">
+                <div class="game-modal-cover">
+                    <img class="cover-img" id="modalCoverImg" src="" alt="" />
+                </div>
+
+                <div class="poster-row">
+                    <img class="poster" id="modalPoster" src="" alt="" />
+                    <div class="info">
+                        <h2 id="modalTitle">Game Title</h2>
+                        <div class="sub" id="modalSub"></div>
+                        <div class="tags" id="modalTags"></div>
+                    </div>
+                </div>
+
+                <p class="description" id="modalDesc"></p>
+
+                <div class="download-section">
+                    <div class="dl-label" id="modalDlLabel">Download</div>
+                    <div class="download-btn-wrap" id="modalDownloadWrap"></div>
+                </div>
+
+                <div class="extreme-section" id="extremeSection" hidden>
+                    <div class="extreme-title" id="extremeTitle"></div>
+                    <div class="extreme-desc" id="extremeDesc"></div>
+                    <div class="extreme-dl-wrap" id="extremeDlWrap"></div>
+                </div>
+
+                <button class="close-modal-btn" id="modalCloseBtn2" type="button">
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                    <span id="modalCloseText">Close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── PASSWORD SCRIPT ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            var PASSWORD = '5678';
+            var STORAGE_KEY = 'site_password';
+
+            var overlay = document.getElementById('overlay');
+            var pageContent = document.getElementById('page-content');
+            var promptView = document.getElementById('prompt-view');
+            var loadingView = document.getElementById('loading-view');
+            var pwInput = document.getElementById('pw-input');
+            var pwToggle = document.getElementById('pw-toggle');
+            var pwEye = document.getElementById('pw-eye');
+            var errorMsg = document.getElementById('error-msg');
+
+            function showView(viewId) {
+                promptView.style.display = viewId === 'prompt' ? 'block' : 'none';
+                loadingView.style.display = viewId === 'loading' ? 'block' : 'none';
+            }
+
+            function showError(show) {
+                errorMsg.style.display = show ? 'block' : 'none';
+            }
+
+            function unlockPage() {
+                overlay.classList.add('hidden');
+                pageContent.style.display = 'block';
+                setTimeout(function () {
+                    overlay.style.display = 'none';
+                }, 600);
+            }
+
+            function savePassword(pw) {
+                try { localStorage.setItem(STORAGE_KEY, pw); } catch (e) {}
+            }
+
+            function loadSavedPassword() {
+                try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+            }
+
+            function attemptLogin(inputPw, fromSaved) {
+                var pw = (inputPw || '').trim();
+                showView('loading');
+
+                var delay = fromSaved ? 800 : 1400;
+                setTimeout(function () {
+                    if (pw === PASSWORD) {
+                        savePassword(pw);
+                        unlockPage();
+                    } else {
+                        if (fromSaved) {
+                            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+                        }
+                        showView('prompt');
+                        pwInput.value = '';
+                        pwInput.focus();
+                        showError(true);
+                    }
+                }, delay);
+            }
+
+            function handleSubmit() {
+                var val = pwInput.value.trim();
+                if (!val) { pwInput.focus(); return; }
+                showError(false);
+                attemptLogin(val, false);
+            }
+
+            promptView.addEventListener('submit', function (e) {
+                e.preventDefault();
+                handleSubmit();
+            });
+
+            pwToggle.addEventListener('click', function () {
+                var isPassword = pwInput.type === 'password';
+                pwInput.type = isPassword ? 'text' : 'password';
+                pwEye.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+                pwToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+                pwInput.focus();
+            });
+
+            function init() {
+                var saved = loadSavedPassword();
+                if (saved) {
+                    showView('loading');
+                    attemptLogin(saved, true);
+                } else {
+                    showView('prompt');
+                    pwInput.focus();
+                    showError(false);
+                }
+            }
+
+            init();
+        })();
+    </script>
+
+    <!-- ─── STRICT JSON-DRIVEN LOGIC ─── -->
+    <script>
+        (function () {
+            'use strict';
+
+            var PAGE_SIZE = 10;
+            var currentPages = {};
+            var sectionsConfig = [];
+            var groupConfig = {};
+
+            var sectionsContainer = document.getElementById('sectionsContainer');
+            var modal = document.getElementById('gameModal');
+            var modalCloseBtn = document.getElementById('modalCloseBtn');
+            var modalCloseBtn2 = document.getElementById('modalCloseBtn2');
+            var modalCoverImg = document.getElementById('modalCoverImg');
+            var modalPoster = document.getElementById('modalPoster');
+            var modalTitle = document.getElementById('modalTitle');
+            var modalSub = document.getElementById('modalSub');
+            var modalTags = document.getElementById('modalTags');
+            var modalDesc = document.getElementById('modalDesc');
+            var modalDlLabel = document.getElementById('modalDlLabel');
+            var modalDownloadWrap = document.getElementById('modalDownloadWrap');
+            var modalCloseText = document.getElementById('modalCloseText');
+
+            var extremeSection = document.getElementById('extremeSection');
+            var extremeTitle = document.getElementById('extremeTitle');
+            var extremeDesc = document.getElementById('extremeDesc');
+            var extremeDlWrap = document.getElementById('extremeDlWrap');
+
+            var menuBtn = document.getElementById('menuBtn');
+            var sidebarDrawer = document.getElementById('sidebarDrawer');
+            var sidebarBackdrop = document.getElementById('sidebarBackdrop');
+            var sidebarClose = document.getElementById('sidebarClose');
+            var sidebarRefresh = document.getElementById('sidebarRefresh');
+
+            var topSearchBtn = document.getElementById('topSearchBtn');
+            var searchPopup = document.getElementById('searchPopup');
+            var searchInputDock = document.getElementById('searchInputDock');
+            var searchResultsDock = document.getElementById('searchResultsDock');
+            var searchCloseBtn = document.getElementById('searchCloseBtn');
+            var searchOpen = false;
+
+            var slideshowViewport = document.getElementById('slideshowViewport');
+            var slideshowDots = document.getElementById('slideshowDots');
+            var slidePrev = document.getElementById('slidePrev');
+            var slideNext = document.getElementById('slideNext');
+
+            var allGameList = [];
+            var gamesById = {};
+            var searchIndex = [];
+            var slideshowGames = [];
+            var slideIndex = 0;
+            var slideTimer = null;
+
+            function setText(id, text) {
+                var el = document.getElementById(id);
+                if (el && text) el.textContent = text;
+            }
+
+            function setHref(id, url) {
+                var el = document.getElementById(id);
+                if (el && url) el.href = url;
+            }
+
+            function applySiteConfig(site) {
+                if (!site) return;
+
+                if (site.logo) {
+                    var logoEl = document.getElementById('headerLogo');
+                    if (logoEl) logoEl.src = site.logo;
+                }
+
+                setHref('navPc', site.pcGames);
+                setHref('navAndroid', site.android);
+                setHref('btnAndroid', site.android);
+                setHref('navBrowser', site.browserGames);
+                setHref('btnBrowser', site.browserGames);
+                setHref('navPcTools', site.pcTools);
+                setHref('navDiscord', site.discord);
+                setHref('btnDiscord', site.discord);
+                setHref('navFacebook', site.facebook);
+                setHref('btnRequest', site.gameRequest);
+                setHref('navLogout', site.logout);
+                setHref('btnVault', site.vault);
+
+                if (site.labels) {
+                    setText('navPcText', site.labels.pcGames);
+                    setText('navAndroidText', site.labels.androidGames);
+                    setText('navBrowserText', site.labels.browserGames);
+                    setText('navPcToolsText', site.labels.pcTools);
+                    setText('navDiscordText', site.labels.discord);
+                    setText('navFacebookText', site.labels.facebook);
+                    setText('navRefreshText', site.labels.refresh);
+                    setText('navLogoutText', site.labels.logout);
+                    setText('btnDiscordText', site.labels.discord);
+                    setText('btnAndroidText', site.labels.androidSection);
+                    setText('btnRequestText', site.labels.gameRequest);
+                    setText('btnBrowserText', site.labels.browserGames);
+                    setText('btnVaultText', site.labels.vault);
+                    setText('searchPopupTitle', site.labels.search);
+                    setText('modalDlLabel', site.labels.download);
+                    setText('modalCloseText', site.labels.close);
+                }
+            }
+
+            function buildSections(sections) {
+                sectionsContainer.innerHTML = '';
+                groupConfig = {};
+                currentPages = {};
+
+                sections.forEach(function (sec) {
+                    if (sec.dividerBefore) {
+                        var hr = document.createElement('hr');
+                        hr.className = 'section-divider';
+                        sectionsContainer.appendChild(hr);
+                    }
+
+                    var block = document.createElement('div');
+                    block.className = 'section-block';
+
+                    var titleEl = document.createElement('div');
+                    titleEl.className = 'section-title';
+                    titleEl.textContent = sec.title || '';
+                    block.appendChild(titleEl);
+
+                    if (sec.subtitle) {
+                        var subEl = document.createElement('p');
+                        subEl.className = 'section-sub';
+                        subEl.textContent = sec.subtitle;
+                        block.appendChild(subEl);
+                    }
+
+                    var grid = document.createElement('div');
+                    grid.className = 'games-grid';
+                    grid.id = 'grid-' + sec.group;
+                    block.appendChild(grid);
+
+                    var pag = document.createElement('div');
+                    pag.className = 'pagination';
+                    pag.id = 'pag-' + sec.group;
+                    pag.hidden = true;
+                    block.appendChild(pag);
+
+                    sectionsContainer.appendChild(block);
+
+                    groupConfig[sec.group] = { grid: grid, pag: pag };
+                    currentPages[sec.group] = 1;
+                });
+            }
+
+            function performSearch(query) {
+                var q = query.trim().toLowerCase();
+                var filtered;
+
+                if (q === '') {
+                    filtered = searchIndex.slice(0, 10);
+                } else {
+                    filtered = searchIndex.filter(function (item) {
+                        return (
+                            item.name.toLowerCase().indexOf(q) !== -1 ||
+                            item.altName.toLowerCase().indexOf(q) !== -1 ||
+                            item.keywords.indexOf(q) !== -1
+                        );
+                    });
+                }
+
+                searchResultsDock.innerHTML = '';
+
+                if (filtered.length === 0) {
+                    var noResult = document.createElement('div');
+                    noResult.className = 'search-no-results';
+                    noResult.textContent = 'No games found';
+                    searchResultsDock.appendChild(noResult);
+                    return;
+                }
+
+                filtered.forEach(function (item) {
+                    var div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    var game = gamesById[item.id];
+                    var imgSrc = game ? (game.poster || game.cover) : item.image;
+
+                    div.innerHTML =
+                        '<img src="' + imgSrc + '" alt="' + item.name + '" loading="lazy" onerror="this.style.display=\'none\'" />' +
+                        '<span class="game-name">' + item.name + '</span>';
+
+                    div.addEventListener('click', function () {
+                        closeSearch();
+                        scrollToGame(item.id);
+                    });
+
+                    searchResultsDock.appendChild(div);
+                });
+            }
+
+            function scrollToGame(gameId) {
+                var game = gamesById[gameId];
+                if (!game) return;
+
+                var group = game.group || 'main';
+                var groupGames = allGameList.filter(function (g) {
+                    return (g.group || 'main') === group;
+                });
+
+                var idx = -1;
+                for (var i = 0; i < groupGames.length; i++) {
+                    if (groupGames[i].id === gameId) { idx = i; break; }
+                }
+
+                if (idx >= 0 && groupConfig[group]) {
+                    var targetPage = Math.floor(idx / PAGE_SIZE) + 1;
+                    if (currentPages[group] !== targetPage) {
+                        currentPages[group] = targetPage;
+                        renderSection(group);
+                    }
+                }
+
+                setTimeout(function () {
+                    var allCards = document.querySelectorAll('.game-card');
+                    var targetCard = null;
+                    allCards.forEach(function (card) {
+                        if (card.dataset.id === gameId) targetCard = card;
+                    });
+                    if (targetCard) {
+                        allCards.forEach(function (c) { c.classList.remove('search-highlight'); });
+                        targetCard.classList.add('search-highlight');
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        setTimeout(function () {
+                            targetCard.classList.remove('search-highlight');
+                        }, 3000);
+                    }
+                }, 80);
+            }
+
+            function openSearch() {
+                searchOpen = true;
+                searchPopup.classList.add('open');
+                topSearchBtn.setAttribute('aria-expanded', 'true');
+                searchInputDock.focus();
+                performSearch('');
+            }
+
+            function closeSearch() {
+                searchOpen = false;
+                searchPopup.classList.remove('open');
+                topSearchBtn.setAttribute('aria-expanded', 'false');
+                searchInputDock.value = '';
+                searchResultsDock.innerHTML = '';
+            }
+
+            topSearchBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                if (searchOpen) { closeSearch(); } else { openSearch(); }
+            });
+
+            searchCloseBtn.addEventListener('click', closeSearch);
+
+            searchInputDock.addEventListener('input', function () {
+                performSearch(this.value);
+            });
+
+            function openSidebar() {
+                sidebarDrawer.classList.add('open');
+                sidebarBackdrop.classList.add('open');
+                document.body.classList.add('no-scroll');
+            }
+
+            function closeSidebar() {
+                sidebarDrawer.classList.remove('open');
+                sidebarBackdrop.classList.remove('open');
+                document.body.classList.remove('no-scroll');
+            }
+
+            menuBtn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                openSidebar();
+            });
+
+            sidebarClose.addEventListener('click', closeSidebar);
+            sidebarBackdrop.addEventListener('click', closeSidebar);
+
+            sidebarRefresh.addEventListener('click', function () {
+                location.reload();
+            });
+
+            document.addEventListener('click', function (e) {
+                if (searchOpen &&
+                    !searchPopup.contains(e.target) &&
+                    e.target !== topSearchBtn &&
+                    !topSearchBtn.contains(e.target)) {
+                    closeSearch();
+                }
+            });
+
+            function renderCardsInto(gridElement, gamesArray) {
+                gridElement.innerHTML = '';
+
+                gamesArray.forEach(function (game) {
+                    var card = document.createElement('div');
+                    card.className = 'game-card';
+                    card.dataset.id = game.id;
+
+                    var fallback =
+                        'https://placehold.co/300x450/1c1c1c/5e17eb?text=' +
+                        encodeURIComponent((game.name || '?').charAt(0));
+
+                    var posterSrc = game.poster || game.cover || fallback;
+
+                    card.innerHTML =
+                        '<div class="game-icon-wrap">' +
+                            '<img src="' + posterSrc + '" alt="' + (game.name || '') + '" class="game-icon" loading="lazy" ' +
+                            'onerror="this.onerror=null;this.src=\'' + fallback + '\'">' +
+                        '</div>' +
+                        '<div class="game-name">' + (game.name || '') + '</div>' +
+                        '<div class="game-desc">' + [game.publisher, game.year].filter(Boolean).join(' · ') + '</div>';
+
+                    card.addEventListener('click', function () {
+                        openModal(game.id);
+                    });
+
+                    gridElement.appendChild(card);
+                });
+            }
+
+            function renderPagination(pagEl, group, page, totalPages) {
+                pagEl.innerHTML = '';
+
+                if (totalPages <= 1) {
+                    pagEl.hidden = true;
+                    return;
+                }
+
+                pagEl.hidden = false;
+
+                var prevBtn = document.createElement('button');
+                prevBtn.type = 'button';
+                prevBtn.className = 'page-btn page-nav';
+                prevBtn.setAttribute('aria-label', 'Previous page');
+                prevBtn.innerHTML = '<i class="fas fa-chevron-left" aria-hidden="true"></i>';
+                prevBtn.disabled = page <= 1;
+                prevBtn.addEventListener('click', function () {
+                    if (page > 1) goToPage(group, page - 1);
+                });
+                pagEl.appendChild(prevBtn);
+
+                for (var i = 1; i <= totalPages; i++) {
+                    (function (num) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'page-btn' + (num === page ? ' active' : '');
+                        btn.textContent = num;
+                        btn.addEventListener('click', function () {
+                            goToPage(group, num);
+                        });
+                        pagEl.appendChild(btn);
+                    })(i);
+                }
+
+                var nextBtn = document.createElement('button');
+                nextBtn.type = 'button';
+                nextBtn.className = 'page-btn page-nav';
+                nextBtn.setAttribute('aria-label', 'Next page');
+                nextBtn.innerHTML = '<i class="fas fa-chevron-right" aria-hidden="true"></i>';
+                nextBtn.disabled = page >= totalPages;
+                nextBtn.addEventListener('click', function () {
+                    if (page < totalPages) goToPage(group, page + 1);
+                });
+                pagEl.appendChild(nextBtn);
+            }
+
+            function goToPage(group, page) {
+                currentPages[group] = page;
+                renderSection(group);
+
+                var grid = groupConfig[group].grid;
+                var top = grid.getBoundingClientRect().top + window.scrollY - 80;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+
+            function renderSection(group) {
+                var cfg = groupConfig[group];
+                if (!cfg) return 0;
+
+                var games = allGameList.filter(function (g) {
+                    return (g.group || 'main') === group;
+                });
+
+                var totalPages = Math.max(1, Math.ceil(games.length / PAGE_SIZE));
+                if (!currentPages[group] || currentPages[group] > totalPages) {
+                    currentPages[group] = 1;
+                }
+
+                var page = currentPages[group];
+                var start = (page - 1) * PAGE_SIZE;
+                var pageGames = games.slice(start, start + PAGE_SIZE);
+
+                renderCardsInto(cfg.grid, pageGames);
+                renderPagination(cfg.pag, group, page, totalPages);
+
+                return games.length;
+            }
+
+            function renderAll() {
+                sectionsConfig.forEach(function (sec) {
+                    renderSection(sec.group);
+                });
+            }
+
+            function renderSlideshow() {
+                if (!slideshowGames.length) {
+                    slideshowViewport.innerHTML =
+                        '<div class="slideshow-content">' +
+                            '<div class="slideshow-title">Game Slide Show</div>' +
+                        '</div>';
+                    slideshowDots.innerHTML = '';
+                    return;
+                }
+
+                var game = slideshowGames[slideIndex];
+                var bg = game.cover || game.poster || '';
+
+                slideshowViewport.innerHTML =
+                    '<div class="slideshow-bg" style="background-image:url(\'' + bg + '\')"></div>' +
+                    '<div class="slideshow-content">' +
+                        '<div class="slideshow-title">' + (game.name || '') + '</div>' +
+                        '<div class="slideshow-sub">' + [game.publisher, game.year].filter(Boolean).join(' · ') + '</div>' +
+                    '</div>';
+
+                slideshowViewport.onclick = function () {
+                    openModal(game.id);
+                };
+
+                slideshowDots.innerHTML = '';
+                slideshowGames.forEach(function (g, idx) {
+                    var dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = 'slideshow-dot' + (idx === slideIndex ? ' active' : '');
+                    dot.setAttribute('aria-label', 'Go to slide ' + (idx + 1));
+                    dot.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        slideIndex = idx;
+                        renderSlideshow();
+                        resetSlideshowTimer();
+                    });
+                    slideshowDots.appendChild(dot);
+                });
+            }
+
+            function nextSlide() {
+                if (!slideshowGames.length) return;
+                slideIndex = (slideIndex + 1) % slideshowGames.length;
+                renderSlideshow();
+            }
+
+            function prevSlide() {
+                if (!slideshowGames.length) return;
+                slideIndex = (slideIndex - 1 + slideshowGames.length) % slideshowGames.length;
+                renderSlideshow();
+            }
+
+            function resetSlideshowTimer() {
+                if (slideTimer) clearInterval(slideTimer);
+                slideTimer = setInterval(nextSlide, 5000);
+            }
+
+            slideNext.addEventListener('click', function (e) {
+                e.stopPropagation();
+                nextSlide();
+                resetSlideshowTimer();
+            });
+
+            slidePrev.addEventListener('click', function (e) {
+                e.stopPropagation();
+                prevSlide();
+                resetSlideshowTimer();
+            });
+
+            function openModal(gameId) {
+                var game = gamesById[gameId];
+                if (!game) return;
+
+                if (searchOpen) closeSearch();
+                closeSidebar();
+
+                var fallbackCover =
+                    'https://placehold.co/800x300/1c1c1c/5e17eb?text=' +
+                    encodeURIComponent((game.name || '?').charAt(0));
+                var fallbackPoster =
+                    'https://placehold.co/300x450/1c1c1c/5e17eb?text=' +
+                    encodeURIComponent((game.name || '?').charAt(0));
+
+                modalCoverImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = fallbackCover;
+                };
+                modalCoverImg.src = game.cover || game.poster || fallbackCover;
+                modalCoverImg.alt = game.name || '';
+
+                modalPoster.onerror = function () {
+                    this.onerror = null;
+                    this.src = fallbackPoster;
+                };
+                modalPoster.src = game.poster || game.cover || fallbackPoster;
+                modalPoster.alt = game.name || '';
+
+                modalTitle.textContent = game.name || '';
+                modalSub.textContent = [game.publisher, game.year].filter(Boolean).join(' · ');
+
+                modalTags.innerHTML = (game.tags || []).map(function (t) {
+                    return '<span>' + t + '</span>';
+                }).join('');
+
+                modalDesc.textContent = game.description || '';
+
+                modalDownloadWrap.innerHTML = '';
+                (game.downloadLinks || []).forEach(function (link) {
+                    var a = document.createElement('a');
+                    a.className = 'download-btn';
+                    a.href = link.url || '#';
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.innerHTML = '<i class="fas fa-download" aria-hidden="true"></i><span>' + (link.label || 'Download') + '</span>';
+                    modalDownloadWrap.appendChild(a);
+                });
+
+                if (game.extreme && typeof game.extreme === 'object') {
+                    extremeTitle.textContent = game.extreme.title || '';
+                    extremeDesc.textContent = game.extreme.description || '';
+                    extremeDlWrap.innerHTML = '';
+                    (game.extreme.links || []).forEach(function (link) {
+                        var a = document.createElement('a');
+                        a.className = 'extreme-dl';
+                        a.href = link.url || '#';
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.textContent = link.label || 'Part';
+                        extremeDlWrap.appendChild(a);
+                    });
+                    extremeSection.hidden = false;
+                } else if (game.id === 'gtabanglavc' || game.hasExtreme) {
+                    extremeSection.hidden = false;
+                } else {
+                    extremeSection.hidden = true;
+                }
+
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            modalCloseBtn.addEventListener('click', closeModal);
+            modalCloseBtn2.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', function (e) {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key !== 'Escape') return;
+                if (modal.classList.contains('active')) { closeModal(); return; }
+                if (searchOpen) { closeSearch(); return; }
+                if (sidebarDrawer.classList.contains('open')) { closeSidebar(); }
+            });
+
+            function initWithData(data) {
+                if (!data) return;
+
+                if (typeof data.pageSize === 'number' && data.pageSize > 0) {
+                    PAGE_SIZE = data.pageSize;
+                }
+
+                applySiteConfig(data.site);
+
+                if (data.slideshowTitle) {
+                    setText('slideshowHeader', data.slideshowTitle);
+                }
+
+                sectionsConfig = Array.isArray(data.sections) && data.sections.length
+                    ? data.sections
+                    : [
+                        { group: 'main', title: 'PC Games' },
+                        { group: 'controller', title: 'Controller Required' },
+                        { group: 'upcoming', title: 'Upcoming Games', dividerBefore: true }
+                    ];
+
+                buildSections(sectionsConfig);
+
+                allGameList = (data.games || []).slice();
+                gamesById = {};
+                searchIndex = [];
+
+                allGameList.forEach(function (game) {
+                    if (!game || !game.id) return;
+                    if (!game.group) game.group = 'main';
+                    gamesById[game.id] = game;
+                    searchIndex.push({
+                        id: game.id,
+                        name: game.name || game.id,
+                        altName: game.name || game.id,
+                        image: game.poster || game.cover || '',
+                        keywords: (game.id === 'gtabanglavc' ? 'extreme gta vice city extreme ' : '') +
+                                  (game.publisher || '') + ' ' + (game.tags || []).join(' ')
+                    });
+                });
+
+                var featured = data.slideshow || [];
+                slideshowGames = featured.map(function (id) {
+                    return gamesById[id];
+                }).filter(Boolean);
+
+                if (!slideshowGames.length) {
+                    slideshowGames = allGameList.slice(0, 5);
+                }
+
+                slideIndex = 0;
+                renderAll();
+                renderSlideshow();
+                resetSlideshowTimer();
+            }
+
+            function loadGamesFromJson() {
+                var url = 'games.json?t=' + Date.now();
+
+                fetch(url, { cache: 'no-store' })
+                    .then(function (res) {
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        return res.json();
+                    })
+                    .then(function (data) {
+                        initWithData(data);
+                    })
+                    .catch(function (err) {
+                        console.error('games.json load failed:', err);
+                    });
+            }
+
+            loadGamesFromJson();
+        })();
+    </script>
+
+</body>
+</html>
