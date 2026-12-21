@@ -1,0 +1,2306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d261a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>WILD HOP</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       BASE & MOBILE VIEWPORT RESET (ZERO EXTERNAL DEPENDENCIES)
+       ========================================================================= */
+    :root {
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+      --safe-left: env(safe-area-inset-left, 12px);
+      --safe-right: env(safe-area-inset-right, 12px);
+      --accent: #ff7b1c;
+      --accent-dark: #d95600;
+      --emerald: #19c37d;
+      --panel-bg: rgba(12, 22, 18, 0.78);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-muted: #b6c7be;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #0a1812;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text-main);
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    /* Portrait-focused full-bleed stage container */
+    #app {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #142b20 0%, #07110c 100%);
+      overflow: hidden;
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 560px; /* Crisp portrait aspect on desktop/tablet while full-bleed on phones */
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.75);
+      touch-action: none;
+    }
+
+    /* =========================================================================
+       HUD & OVERLAYS (ZERO EMOJIS - PURE INLINE SVG & CLEAN TYPOGRAPHY)
+       ========================================================================= */
+    .ui-layer {
+      position: absolute;
+      inset: 0;
+      max-width: 560px;
+      margin: 0 auto;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 10px) calc(var(--safe-right) + 14px) calc(var(--safe-bottom) + 14px) calc(var(--safe-left) + 14px);
+    }
+
+    /* Top HUD Bar */
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .hud-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .score-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 16px;
+      padding: 8px 14px;
+      min-width: 120px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .score-main {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+    }
+
+    .score-best {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .carrot-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 999px;
+      padding: 8px 14px 8px 10px;
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .icon-btn svg {
+      width: 22px;
+      height: 22px;
+      display: block;
+    }
+
+    /* Biome Banner (Non-intrusive) */
+    .biome-banner {
+      position: absolute;
+      top: calc(var(--safe-top) + 78px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px) scale(0.94);
+      background: rgba(10, 18, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 7px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .biome-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0) scale(1);
+    }
+
+    /* Fullscreen Modal Screens (Title, Pause, Game Over) */
+    .screen-overlay {
+      position: absolute;
+      inset: 0;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: calc(var(--safe-top) + 18px) 22px calc(var(--safe-bottom) + 28px);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+
+    .screen-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    /* Title Screen */
+    #titleScreen {
+      background: linear-gradient(180deg, rgba(6, 18, 12, 0.55) 0%, rgba(6, 18, 12, 0.08) 45%, rgba(6, 18, 12, 0.65) 100%);
+    }
+
+    .title-top-bar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .best-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #f8fafc;
+      backdrop-filter: blur(8px);
+    }
+
+    .title-center {
+      text-align: center;
+      margin-top: -12vh;
+      pointer-events: none;
+    }
+
+    .title-sub {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #86efac;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .title-logo {
+      font-size: clamp(46px, 13vw, 64px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 0.95;
+      color: #ffffff;
+      text-shadow: 0 6px 0 #0d3b26, 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .title-logo span {
+      color: #ff9436;
+      text-shadow: 0 6px 0 #7c2d00, 0 14px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .tap-prompt {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      pointer-events: none;
+    }
+
+    .tap-pill {
+      background: linear-gradient(180deg, #ff9436 0%, #e85d04 100%);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 2.5px;
+      padding: 16px 42px;
+      border-radius: 999px;
+      box-shadow: 0 8px 0 #9a3400, 0 14px 30px rgba(0, 0, 0, 0.45);
+      animation: pulseBtn 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* Modal Card (Pause & Game Over) */
+    .modal-backdrop {
+      background: rgba(5, 12, 9, 0.68);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(180deg, #13261d 0%, #0c1812 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .card-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .card-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .stat-tile {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px 10px;
+    }
+
+    .stat-tile.full {
+      grid-column: span 2;
+      background: rgba(255, 148, 54, 0.12);
+      border-color: rgba(255, 148, 54, 0.28);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-tile.full .stat-value {
+      font-size: 34px;
+      color: #ffb26b;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ff9436 0%, #e85d04 100%);
+      box-shadow: 0 6px 0 #9a3400, 0 12px 24px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.1s ease;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 3px 0 #9a3400, 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      margin-top: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- IN-GAME HUD -->
+    <div class="ui-layer">
+      <div id="hudTop" class="hud-top">
+        <div class="score-box">
+          <div id="hudScore" class="score-main">0</div>
+          <div class="score-best">
+            <!-- Trophy SVG -->
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+            <span id="hudBest">0</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="carrot-pill" aria-label="Carrots">
+            <!-- Carrot SVG -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M16.5 3.5c-1.5 0-2.7 1.1-3 2.5 1.4-.3 2.5-1.5 2.5-3" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/>
+              <path d="M19.5 6.5c0 1.5-1.1 2.7-2.5 3 .3-1.4 1.5-2.5 3-2.5" stroke="#22c55e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14.5 6.5c2.2 0 4 1.8 4 4 0 1.3-.6 2.5-1.5 3.3L7.2 21.2c-.8.6-1.9.1-1.9-.9 0-.3.1-.6.3-.9l7.6-11.2c.4-.9 1.2-1.7 1.3-1.7Z" fill="#ff7b1c" stroke="#ffb26b" stroke-width="1.2"/>
+              <path d="M11 11.5l2.5 2.5M8.5 15l2 2" stroke="#ffd8b5" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span id="hudCarrots">0</span>
+          </div>
+
+          <button id="hudSoundBtn" class="icon-btn" type="button" aria-label="Toggle Sound"></button>
+          <button id="hudPauseBtn" class="icon-btn" type="button" aria-label="Pause Game">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4.5" height="16" rx="1.5"></rect>
+              <rect x="13.5" y="4" width="4.5" height="16" rx="1.5"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="biomeBanner" class="biome-banner">JUNGLE</div>
+    </div>
+
+    <!-- TITLE SCREEN (NO TUTORIAL - IMMEDIATE TAP TO PLAY) -->
+    <div id="titleScreen" class="screen-overlay active">
+      <div class="title-top-bar">
+        <div class="best-badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>BEST <strong id="titleBest">0</strong></span>
+        </div>
+        <button id="titleSoundBtn" class="icon-btn" type="button" aria-label="Toggle Sound"></button>
+      </div>
+
+      <div class="title-center">
+        <div class="title-sub">ENDLESS WILD RUNNER</div>
+        <div class="title-logo">WILD <span>HOP</span></div>
+      </div>
+
+      <div class="tap-prompt">
+        <div class="tap-pill">TAP TO PLAY</div>
+      </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div id="pauseScreen" class="screen-overlay modal-backdrop">
+      <div class="card">
+        <div class="card-title">PAUSED</div>
+        <div class="card-sub">Take a breather on the trail</div>
+        <button id="resumeBtn" class="btn-primary" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          RESUME
+        </button>
+        <button id="pauseRestartBtn" class="btn-secondary" type="button">RESTART RUN</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen-overlay modal-backdrop">
+      <div class="card">
+        <div class="card-title">CAUGHT UP</div>
+        <div id="gameOverReason" class="card-sub">The tiger closed the gap</div>
+
+        <div class="stats-grid">
+          <div class="stat-tile full">
+            <div class="stat-label">FINAL SCORE</div>
+            <div id="goScore" class="stat-value">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                <path d="M14.5 6.5c2.2 0 4 1.8 4 4 0 1.3-.6 2.5-1.5 3.3L7.2 21.2c-.8.6-1.9.1-1.9-.9 0-.3.1-.6.3-.9l7.6-11.2c.4-.9 1.2-1.7 1.3-1.7Z" fill="#ff7b1c"/>
+              </svg>
+              CARROTS
+            </div>
+            <div id="goCarrots" class="stat-value">0</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.4">
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                <path d="M4 22h16"></path>
+              </svg>
+              BEST
+            </div>
+            <div id="goBest" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <button id="playAgainBtn" class="btn-primary" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+          PLAY AGAIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    /* =========================================================================
+       1. DETERMINISTIC SEEDED PRNG (MULBERRY32 - MULTIPLAYER-READY)
+       ========================================================================= */
+    function createPRNG(seed) {
+      let a = seed >>> 0;
+      return function next() {
+        a |= 0;
+        a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    /* =========================================================================
+       2. VERSIONED LOCALSTORAGE SAVE SYSTEM
+       ========================================================================= */
+    const SAVE_KEY = 'wild_hop_3d_save_v1';
+    const SaveSystem = {
+      data: { version: 1, bestScore: 0, totalCarrots: 0 },
+      load() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.version === 1) {
+            this.data.bestScore = Math.max(0, Number(parsed.bestScore) || 0);
+            this.data.totalCarrots = Math.max(0, Number(parsed.totalCarrots) || 0);
+          }
+        } catch (_) {}
+      },
+      save() {
+        try {
+          localStorage.setItem(SAVE_KEY, JSON.stringify(this.data));
+        } catch (_) {}
+      },
+      recordRun(score, carrots) {
+        const rounded = Math.floor(score);
+        if (rounded > this.data.bestScore) this.data.bestScore = rounded;
+        this.data.totalCarrots += carrots;
+        this.save();
+      }
+    };
+    SaveSystem.load();
+
+    /* =========================================================================
+       3. PROCEDURAL WEB AUDIO ENGINE (MUTED BY DEFAULT)
+       ========================================================================= */
+    const SoundEngine = {
+      ctx: null,
+      masterGain: null,
+      sfxGain: null,
+      muted: true,
+
+      init() {
+        if (this.ctx) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.muted ? 0 : 0.75;
+          this.sfxGain.gain.value = 0.9;
+          this.sfxGain.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+        } catch (_) {
+          this.ctx = null;
+        }
+      },
+
+      toggleMute() {
+        this.muted = !this.muted;
+        if (!this.muted) {
+          this.init();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setTargetAtTime(this.muted ? 0 : 0.75, this.ctx.currentTime, 0.03);
+        }
+        updateSoundIcons();
+      },
+
+      canPlay() {
+        return !this.muted && this.ctx && this.ctx.state === 'running';
+      },
+
+      playHop() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(540, now + 0.12);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+      },
+
+      playLaneWhoosh() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(170, now + 0.08);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      },
+
+      playSlide() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.18);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufferSize);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(920, now);
+        filter.frequency.exponentialRampToValueAtTime(280, now + 0.17);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        src.start(now);
+      },
+
+      playCarrot() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(680, now);
+        osc.frequency.setValueAtTime(1020, now + 0.055);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.19);
+      },
+
+      playStoneStep() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(195, now);
+        osc.frequency.exponentialRampToValueAtTime(90, now + 0.07);
+        gain.gain.setValueAtTime(0.24, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      },
+
+      playSplash() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.42);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.4);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, now);
+        filter.frequency.exponentialRampToValueAtTime(300, now + 0.4);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.45, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        src.start(now);
+      },
+
+      playCrash() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(36, now + 0.25);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      },
+
+      playCaveEcho() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(120, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.65);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.72);
+      },
+
+      playTigerRoar() {
+        if (!this.canPlay()) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const mod = this.ctx.createOscillator();
+        const modGain = this.ctx.createGain();
+        const mainGain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(165, now);
+        osc.frequency.linearRampToValueAtTime(220, now + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(68, now + 0.95);
+
+        mod.type = 'sine';
+        mod.frequency.setValueAtTime(36, now);
+        modGain.gain.setValueAtTime(50, now);
+
+        mainGain.gain.setValueAtTime(0.01, now);
+        mainGain.gain.linearRampToValueAtTime(0.42, now + 0.12);
+        mainGain.gain.exponentialRampToValueAtTime(0.001, now + 1.0);
+
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+        osc.connect(mainGain);
+        mainGain.connect(this.sfxGain);
+
+        osc.start(now);
+        mod.start(now);
+        osc.stop(now + 1.02);
+        mod.stop(now + 1.02);
+
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.95);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(640, now);
+        filter.frequency.exponentialRampToValueAtTime(220, now + 0.9);
+        filter.Q.value = 1.8;
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.01, now);
+        nGain.gain.linearRampToValueAtTime(0.3, now + 0.14);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.95);
+        noise.connect(filter);
+        filter.connect(nGain);
+        nGain.connect(this.sfxGain);
+        noise.start(now);
+      }
+    };
+
+    /* =========================================================================
+       4. DOM REFERENCES & SVG ICON HELPERS (ZERO EMOJIS)
+       ========================================================================= */
+    const canvas = document.getElementById('gameCanvas');
+    const hudTop = document.getElementById('hudTop');
+    const hudScore = document.getElementById('hudScore');
+    const hudBest = document.getElementById('hudBest');
+    const hudCarrots = document.getElementById('hudCarrots');
+    const biomeBanner = document.getElementById('biomeBanner');
+
+    const titleScreen = document.getElementById('titleScreen');
+    const titleBest = document.getElementById('titleBest');
+    const pauseScreen = document.getElementById('pauseScreen');
+    const gameOverScreen = document.getElementById('gameOverScreen');
+    const gameOverReason = document.getElementById('gameOverReason');
+    const goScore = document.getElementById('goScore');
+    const goCarrots = document.getElementById('goCarrots');
+    const goBest = document.getElementById('goBest');
+
+    const hudSoundBtn = document.getElementById('hudSoundBtn');
+    const titleSoundBtn = document.getElementById('titleSoundBtn');
+    const hudPauseBtn = document.getElementById('hudPauseBtn');
+    const resumeBtn = document.getElementById('resumeBtn');
+    const pauseRestartBtn = document.getElementById('pauseRestartBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    const SVG_SOUND_OFF = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`;
+    const SVG_SOUND_ON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>`;
+
+    function updateSoundIcons() {
+      const html = SoundEngine.muted ? SVG_SOUND_OFF : SVG_SOUND_ON;
+      hudSoundBtn.innerHTML = html;
+      titleSoundBtn.innerHTML = html;
+    }
+    updateSoundIcons();
+
+    /* =========================================================================
+       5. BIOME CONFIGURATIONS (NATURE ONLY + CAVE BRIDGES)
+       ========================================================================= */
+    const BIOMES = {
+      jungle: {
+        id: 'jungle',
+        name: 'JUNGLE',
+        duration: 30,
+        sky: 0x3b8c66,
+        fog: 0x4ba87a,
+        fogNear: 26,
+        fogFar: 98,
+        hemiSky: 0xd9f99d,
+        hemiGround: 0x1e4620,
+        sunColor: 0xfff3c4,
+        sunIntensity: 1.55,
+        groundColor: 0x2f703d,
+        trackColor: 0x8a5e36,
+        waterColor: 0x169aa3
+      },
+      cave: {
+        id: 'cave',
+        name: 'CAVE BRIDGE',
+        duration: 6.5,
+        sky: 0x090d14,
+        fog: 0x0d131f,
+        fogNear: 12,
+        fogFar: 58,
+        hemiSky: 0x38bdf8,
+        hemiGround: 0x0f172a,
+        sunColor: 0x7dd3fc,
+        sunIntensity: 0.75,
+        groundColor: 0x1e2530,
+        trackColor: 0x333c4a,
+        waterColor: 0x155e75
+      },
+      desert: {
+        id: 'desert',
+        name: 'DESERT',
+        duration: 12.5, // Short desert map (~40% length of Jungle)
+        sky: 0xe88a45,
+        fog: 0xf4a964,
+        fogNear: 24,
+        fogFar: 95,
+        hemiSky: 0xfef08a,
+        hemiGround: 0x9a4c1c,
+        sunColor: 0xffedd5,
+        sunIntensity: 1.75,
+        groundColor: 0xdc994a,
+        trackColor: 0xb86f2c,
+        waterColor: 0x0ea5e9
+      },
+      norway: {
+        id: 'norway',
+        name: 'NORWAY',
+        duration: 28,
+        sky: 0x0b1936,
+        fog: 0x132b4d,
+        fogNear: 22,
+        fogFar: 92,
+        hemiSky: 0x6ee7b7,
+        hemiGround: 0x334155,
+        sunColor: 0xbae6fd,
+        sunIntensity: 1.2,
+        groundColor: 0xdbeafe,
+        trackColor: 0x94a3b8,
+        waterColor: 0x1d4ed8
+      },
+      bamboo: {
+        id: 'bamboo',
+        name: 'BAMBOO HIGHLANDS',
+        duration: 28,
+        sky: 0x266b62,
+        fog: 0x4ca696,
+        fogNear: 24,
+        fogFar: 94,
+        hemiSky: 0xfef3c7,
+        hemiGround: 0x14532d,
+        sunColor: 0xfef9c3,
+        sunIntensity: 1.45,
+        groundColor: 0x357a59,
+        trackColor: 0x876f50,
+        waterColor: 0x0d9488
+      }
+    };
+
+    const BIOME_CYCLE = ['jungle', 'cave', 'desert', 'cave', 'norway', 'cave', 'bamboo', 'cave'];
+    const LANE_X = [-2.4, 0, 2.4];
+
+    /* =========================================================================
+       6. THREE.JS SCENE, RENDERER, CAMERA & LIGHTING
+       ========================================================================= */
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(BIOMES.jungle.sky);
+    scene.fog = new THREE.Fog(BIOMES.jungle.fog, BIOMES.jungle.fogNear, BIOMES.jungle.fogFar);
+
+    const camera = new THREE.PerspectiveCamera(62, 9 / 16, 0.1, 160);
+    camera.position.set(0, 4.4, 8.2);
+    camera.lookAt(0, 1.3, -10);
+
+    const hemiLight = new THREE.HemisphereLight(BIOMES.jungle.hemiSky, BIOMES.jungle.hemiGround, 1.0);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(BIOMES.jungle.sunColor, BIOMES.jungle.sunIntensity);
+    dirLight.position.set(12, 24, 14);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 1024;
+    dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.camera.near = 2;
+    dirLight.shadow.camera.far = 70;
+    dirLight.shadow.camera.left = -16;
+    dirLight.shadow.camera.right = 16;
+    dirLight.shadow.camera.top = 24;
+    dirLight.shadow.camera.bottom = -16;
+    scene.add(dirLight);
+
+    function resizeRenderer() {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, rect.width);
+      const h = Math.max(480, rect.height);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resizeRenderer);
+    resizeRenderer();
+
+    /* =========================================================================
+       7. SHARED MATERIALS & GEOMETRIES (MOBILE 60 FPS OPTIMIZATION)
+       ========================================================================= */
+    const mats = {
+      ground: new THREE.MeshStandardMaterial({ color: BIOMES.jungle.groundColor, roughness: 0.95 }),
+      track: new THREE.MeshStandardMaterial({ color: BIOMES.jungle.trackColor, roughness: 0.9 }),
+      laneLine: new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22 }),
+      water: new THREE.MeshStandardMaterial({ color: BIOMES.jungle.waterColor, roughness: 0.2, metalness: 0.15, transparent: true, opacity: 0.88 }),
+      stone: new THREE.MeshStandardMaterial({ color: 0x7a8a82, roughness: 0.85 }),
+      stoneTop: new THREE.MeshStandardMaterial({ color: 0x9ab0a0, roughness: 0.75 }),
+      wood: new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.9 }),
+      leaf: new THREE.MeshStandardMaterial({ color: 0x1e824c, roughness: 0.8 }),
+      leafLight: new THREE.MeshStandardMaterial({ color: 0x32a852, roughness: 0.8 }),
+      cactus: new THREE.MeshStandardMaterial({ color: 0x267a42, roughness: 0.85 }),
+      sandstone: new THREE.MeshStandardMaterial({ color: 0xb87333, roughness: 0.9 }),
+      pine: new THREE.MeshStandardMaterial({ color: 0x1d4234, roughness: 0.85 }),
+      snow: new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 }),
+      ice: new THREE.MeshStandardMaterial({ color: 0x7dd3fc, roughness: 0.25, metalness: 0.1 }),
+      bamboo: new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.65 }),
+      caveRock: new THREE.MeshStandardMaterial({ color: 0x232a36, roughness: 0.95 }),
+      crystalBlue: new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.9, roughness: 0.2 }),
+      crystalAmber: new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.85, roughness: 0.2 }),
+      carrotBody: new THREE.MeshStandardMaterial({ color: 0xff7b1c, emissive: 0x7c2d00, emissiveIntensity: 0.22, roughness: 0.45 }),
+      carrotLeaf: new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.6 }),
+      lanternGlow: new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 1.0 })
+    };
+
+    const geos = {
+      box: new THREE.BoxGeometry(1, 1, 1),
+      cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 8),
+      cone: new THREE.ConeGeometry(0.5, 1, 7),
+      sphere: new THREE.SphereGeometry(0.5, 10, 8),
+      stone: new THREE.CylinderGeometry(0.95, 1.08, 0.45, 9),
+      carrotCone: new THREE.ConeGeometry(0.24, 0.78, 7),
+      particle: new THREE.DodecahedronGeometry(0.14, 0)
+    };
+
+    /* =========================================================================
+       8. STATIC GROUND PLANE, 3-LANE TRACK, AURORA & SNOWFALL
+       ========================================================================= */
+    const worldGroup = new THREE.Group();
+    scene.add(worldGroup);
+
+    // Wide terrain ground
+    const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(140, 180), mats.ground);
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.position.set(0, -0.04, -55);
+    groundMesh.receiveShadow = true;
+    worldGroup.add(groundMesh);
+
+    // 3-lane dirt/stone trail
+    const trackMesh = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 180), mats.track);
+    trackMesh.rotation.x = -Math.PI / 2;
+    trackMesh.position.set(0, 0.0, -55);
+    trackMesh.receiveShadow = true;
+    worldGroup.add(trackMesh);
+
+    // Lane dividers
+    for (const lx of [-1.2, 1.2]) {
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(0.1, 180), mats.laneLine);
+      line.rotation.x = -Math.PI / 2;
+      line.position.set(lx, 0.01, -55);
+      worldGroup.add(line);
+    }
+
+    // 3D Aurora Borealis Ribbons (visible in Norway biome)
+    const auroraGroup = new THREE.Group();
+    const auroraRibbons = [];
+    for (let i = 0; i < 3; i++) {
+      const geo = new THREE.PlaneGeometry(68, 7, 24, 1);
+      const mat = new THREE.MeshBasicMaterial({
+        color: i === 1 ? 0xa78bfa : 0x34d399,
+        transparent: true,
+        opacity: 0.36,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set((i - 1) * 6, 18 + i * 3.5, -52 - i * 8);
+      mesh.rotation.x = 0.25;
+      auroraGroup.add(mesh);
+      auroraRibbons.push({ mesh, phase: i * 1.9 });
+    }
+    auroraGroup.visible = false;
+    scene.add(auroraGroup);
+
+    // 3D Snowfall Particles (visible in Norway biome)
+    const snowCount = 260;
+    const snowPositions = new Float32Array(snowCount * 3);
+    for (let i = 0; i < snowCount; i++) {
+      snowPositions[i * 3] = (Math.random() - 0.5) * 32;
+      snowPositions[i * 3 + 1] = Math.random() * 22;
+      snowPositions[i * 3 + 2] = -Math.random() * 65 + 10;
+    }
+    const snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPositions, 3));
+    const snowMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.24, transparent: true, opacity: 0.85 });
+    const snowPoints = new THREE.Points(snowGeo, snowMat);
+    snowPoints.visible = false;
+    scene.add(snowPoints);
+
+    /* =========================================================================
+       9. LOW-POLY 3D RABBIT (PLAYER) & 3D TIGER (PURSUER)
+       ========================================================================= */
+    function createRabbit() {
+      const root = new THREE.Group();
+      const bodyGroup = new THREE.Group();
+      root.add(bodyGroup);
+
+      const furMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.75 });
+      const earInnerMat = new THREE.MeshStandardMaterial({ color: 0xfda4af, roughness: 0.7 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+
+      // Rounded body
+      const torso = new THREE.Mesh(geos.sphere, furMat);
+      torso.scale.set(0.95, 1.05, 1.25);
+      torso.position.set(0, 0.72, 0);
+      torso.castShadow = true;
+      bodyGroup.add(torso);
+
+      // Fluffy white tail
+      const tail = new THREE.Mesh(geos.sphere, furMat);
+      tail.scale.set(0.48, 0.48, 0.48);
+      tail.position.set(0, 0.62, 0.65);
+      tail.castShadow = true;
+      bodyGroup.add(tail);
+
+      // Head
+      const head = new THREE.Mesh(geos.sphere, furMat);
+      head.scale.set(0.78, 0.74, 0.82);
+      head.position.set(0, 1.32, -0.22);
+      head.castShadow = true;
+      bodyGroup.add(head);
+
+      // Eyes (visible when camera swings in KO cutscene)
+      for (const side of [-1, 1]) {
+        const eye = new THREE.Mesh(geos.sphere, eyeMat);
+        eye.scale.set(0.11, 0.13, 0.11);
+        eye.position.set(side * 0.24, 1.38, -0.52);
+        bodyGroup.add(eye);
+      }
+
+      // Animated Ears
+      const ears = [];
+      for (const side of [-1, 1]) {
+        const earPivot = new THREE.Group();
+        earPivot.position.set(side * 0.18, 1.62, -0.18);
+        const earOuter = new THREE.Mesh(geos.sphere, furMat);
+        earOuter.scale.set(0.22, 0.72, 0.16);
+        earOuter.position.y = 0.32;
+        earOuter.castShadow = true;
+        earPivot.add(earOuter);
+
+        const earInner = new THREE.Mesh(geos.sphere, earInnerMat);
+        earInner.scale.set(0.12, 0.5, 0.08);
+        earInner.position.set(0, 0.32, -0.05);
+        earPivot.add(earInner);
+
+        bodyGroup.add(earPivot);
+        ears.push(earPivot);
+      }
+
+      // Animated Legs
+      const legs = [];
+      const legOffsets = [[-0.28, 0.3, 0.22], [0.28, 0.3, 0.22], [-0.24, 0.28, -0.28], [0.24, 0.28, -0.28]];
+      for (const [lx, ly, lz] of legOffsets) {
+        const leg = new THREE.Mesh(geos.sphere, furMat);
+        leg.scale.set(0.26, 0.45, 0.34);
+        leg.position.set(lx, ly, lz);
+        leg.castShadow = true;
+        bodyGroup.add(leg);
+        legs.push(leg);
+      }
+
+      return { root, bodyGroup, ears, legs };
+    }
+
+    function createTiger() {
+      const root = new THREE.Group();
+      const orangeMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.7 });
+      const stripeMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 });
+      const creamMat = new THREE.MeshStandardMaterial({ color: 0xffedd5, roughness: 0.8 });
+      const eyeGlowMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+
+      // Muscular body
+      const torso = new THREE.Mesh(geos.box, orangeMat);
+      torso.scale.set(1.35, 1.05, 2.2);
+      torso.position.set(0, 1.05, 0);
+      torso.castShadow = true;
+      root.add(torso);
+
+      // Dark stripes on torso
+      for (const sz of [-0.65, -0.15, 0.35, 0.78]) {
+        const stripe = new THREE.Mesh(geos.box, stripeMat);
+        stripe.scale.set(1.4, 0.85, 0.16);
+        stripe.position.set(0, 1.12, sz);
+        root.add(stripe);
+      }
+
+      // Head group
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.38, -1.25);
+      root.add(headGroup);
+
+      const head = new THREE.Mesh(geos.box, orangeMat);
+      head.scale.set(1.12, 0.95, 1.02);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      // Glowing yellow eyes
+      for (const side of [-1, 1]) {
+        const eye = new THREE.Mesh(geos.box, eyeGlowMat);
+        eye.scale.set(0.22, 0.12, 0.1);
+        eye.position.set(side * 0.3, 0.14, -0.5);
+        headGroup.add(eye);
+
+        const ear = new THREE.Mesh(geos.cone, orangeMat);
+        ear.scale.set(0.26, 0.3, 0.22);
+        ear.position.set(side * 0.42, 0.56, 0.12);
+        headGroup.add(ear);
+      }
+
+      // Opening jaw for roars
+      const jaw = new THREE.Mesh(geos.box, creamMat);
+      jaw.scale.set(0.68, 0.28, 0.65);
+      jaw.position.set(0, -0.34, -0.35);
+      headGroup.add(jaw);
+
+      // Animated legs
+      const legs = [];
+      const offsets = [[-0.5, 0.48, -0.78], [0.5, 0.48, -0.78], [-0.5, 0.48, 0.78], [0.5, 0.48, 0.78]];
+      for (const [lx, ly, lz] of offsets) {
+        const leg = new THREE.Mesh(geos.box, orangeMat);
+        leg.scale.set(0.36, 0.96, 0.4);
+        leg.position.set(lx, ly, lz);
+        leg.castShadow = true;
+        root.add(leg);
+        legs.push(leg);
+      }
+
+      // Tail
+      const tail = new THREE.Mesh(geos.cyl, orangeMat);
+      tail.scale.set(0.22, 1.4, 0.22);
+      tail.position.set(0, 1.25, 1.4);
+      tail.rotation.x = 0.75;
+      root.add(tail);
+
+      // 3D Roar Shockwave Ring
+      const ringGeo = new THREE.RingGeometry(0.6, 0.95, 24);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xffa032, transparent: true, opacity: 0, side: THREE.DoubleSide });
+      const roarRing = new THREE.Mesh(ringGeo, ringMat);
+      roarRing.position.set(0, 1.4, -1.9);
+      root.add(roarRing);
+
+      return { root, headGroup, jaw, legs, tail, roarRing, ringMat };
+    }
+
+    const rabbit = createRabbit();
+    scene.add(rabbit.root);
+
+    const tiger = createTiger();
+    tiger.root.position.set(0, 0, 5.2);
+    scene.add(tiger.root);
+
+    /* =========================================================================
+       10. GAME STATE & FIXED-TIMESTEP SIMULATION CONSTANTS
+       ========================================================================= */
+    const FIXED_DT = 1 / 60;
+    const MAX_FRAME_STEPS = 5;
+    const SPAWN_Z = -105;
+    const DESPAWN_Z = 16;
+
+    const STATE = {
+      TITLE: 'TITLE',
+      INTRO: 'INTRO',
+      PLAYING: 'PLAYING',
+      PAUSED: 'PAUSED',
+      KO_CUTSCENE: 'KO_CUTSCENE',
+      GAMEOVER: 'GAMEOVER'
+    };
+
+    const game = {
+      mode: STATE.TITLE,
+      seed: 12345,
+      rng: createPRNG(12345),
+      time: 0,
+      runTime: 0,
+      distance: 0,
+      score: 0,
+      carrots: 0,
+      speed: 22,
+      baseSpeed: 22,
+      maxSpeed: 50,
+      boostTimer: 0,
+      hitStop: 0,
+      shakeTrauma: 0,
+
+      biomeIndex: 0,
+      biomeTimer: 0,
+      bannerTimer: 0,
+
+      introTimer: 0,
+      koTimer: 0,
+      koReason: '',
+      koRoarPlayed: false,
+
+      tigerProgress: 0,
+      tigerVisible: true,
+      tigerBoostCarrots: 0,
+
+      player: {
+        lane: 1, // 0=Left, 1=Center, 2=Right
+        x: 0,
+        y: 0,
+        vy: 0,
+        isJumping: false,
+        coyoteTimer: 0,
+        jumpBuffer: 0,
+        duckBuffer: 0,
+        duckTimer: 0,
+        squashX: 1,
+        squashY: 1,
+        runCycle: 0,
+        onStone: false
+      },
+
+      obstacles: [],
+      carrotsList: [],
+      waterZones: [],
+      sceneryList: [],
+      particles: [],
+      nextRowDist: 18,
+      nextSceneryDist: 6
+    };
+
+    // Target colors for smooth biome interpolation
+    const targetSky = new THREE.Color(BIOMES.jungle.sky);
+    const targetFog = new THREE.Color(BIOMES.jungle.fog);
+    const targetGround = new THREE.Color(BIOMES.jungle.groundColor);
+    const targetTrack = new THREE.Color(BIOMES.jungle.trackColor);
+    const targetWater = new THREE.Color(BIOMES.jungle.waterColor);
+
+    function getCurrentBiome() {
+      return BIOMES[BIOME_CYCLE[game.biomeIndex % BIOME_CYCLE.length]];
+    }
+
+    function showBiomeBanner(name) {
+      biomeBanner.textContent = name;
+      biomeBanner.classList.add('show');
+      game.bannerTimer = 2.4;
+    }
+
+    function addTrauma(val) {
+      game.shakeTrauma = Math.min(1, game.shakeTrauma + val);
+    }
+
+    /* =========================================================================
+       11. 3D ENTITY BUILDERS (OBSTACLES, CARROTS, WATER, SCENERY, PARTICLES)
+       ========================================================================= */
+    function spawnParticles3D(x, y, z, colorHex, count, spread = 1) {
+      const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+      for (let i = 0; i < count; i++) {
+        if (game.particles.length > 90) {
+          const old = game.particles.shift();
+          scene.remove(old.mesh);
+        }
+        const mesh = new THREE.Mesh(geos.particle, mat);
+        mesh.position.set(x + (Math.random() - 0.5) * 0.5 * spread, y + Math.random() * 0.4, z);
+        scene.add(mesh);
+        game.particles.push({
+          mesh,
+          vx: (Math.random() - 0.5) * 4.5 * spread,
+          vy: 2.8 + Math.random() * 4.2,
+          vz: (Math.random() - 0.5) * 4.5 * spread,
+          life: 0.45 + Math.random() * 0.25
+        });
+      }
+    }
+
+    function createCarrotMesh(x, y, z) {
+      const g = new THREE.Group();
+      const body = new THREE.Mesh(geos.carrotCone, mats.carrotBody);
+      body.rotation.x = Math.PI;
+      body.castShadow = true;
+      g.add(body);
+
+      const leaf = new THREE.Mesh(geos.cone, mats.carrotLeaf);
+      leaf.scale.set(0.32, 0.35, 0.32);
+      leaf.position.y = 0.45;
+      g.add(leaf);
+
+      g.position.set(x, y, z);
+      scene.add(g);
+      return g;
+    }
+
+    function createObstacleMesh(type, laneIdx, z, biomeId) {
+      const g = new THREE.Group();
+      const x = LANE_X[laneIdx];
+
+      if (type === 'tall') {
+        const mat = biomeId === 'desert' ? mats.cactus : (biomeId === 'norway' ? mats.ice : (biomeId === 'cave' ? mats.caveRock : mats.stone));
+        const m = new THREE.Mesh(geos.box, mat);
+        m.scale.set(1.65, 2.5, 1.5);
+        m.position.y = 1.25;
+        m.castShadow = true;
+        m.receiveShadow = true;
+        g.add(m);
+      } else if (type === 'low') {
+        const mat = biomeId === 'desert' ? mats.sandstone : (biomeId === 'norway' ? mats.snow : (biomeId === 'bamboo' ? mats.bamboo : mats.wood));
+        const m = new THREE.Mesh(geos.cyl, mat);
+        m.rotation.z = Math.PI / 2;
+        m.scale.set(0.85, 2.0, 0.85);
+        m.position.y = 0.45;
+        m.castShadow = true;
+        g.add(m);
+      } else if (type === 'overhead') {
+        const postMat = biomeId === 'cave' ? mats.caveRock : mats.wood;
+        const barMat = biomeId === 'norway' ? mats.snow : (biomeId === 'cave' ? mats.caveRock : mats.leaf);
+        for (const sx of [-0.95, 0.95]) {
+          const post = new THREE.Mesh(geos.cyl, postMat);
+          post.scale.set(0.24, 2.6, 0.24);
+          post.position.set(sx, 1.3, 0);
+          post.castShadow = true;
+          g.add(post);
+        }
+        const bar = new THREE.Mesh(geos.box, barMat);
+        bar.scale.set(2.2, 0.85, 0.75);
+        bar.position.y = 1.85;
+        bar.castShadow = true;
+        g.add(bar);
+      }
+
+      g.position.set(x, 0, z);
+      scene.add(g);
+      return g;
+    }
+
+    function spawnSceneryPair(zPos, biomeId) {
+      if (biomeId === 'cave') {
+        // Enclosed 3D Cave Bridge Archway + Stalactites + Glowing Crystals
+        const arch = new THREE.Group();
+        const pillarL = new THREE.Mesh(geos.box, mats.caveRock);
+        pillarL.scale.set(3.2, 9, 4.5);
+        pillarL.position.set(-5.6, 4.5, 0);
+        arch.add(pillarL);
+
+        const pillarR = new THREE.Mesh(geos.box, mats.caveRock);
+        pillarR.scale.set(3.2, 9, 4.5);
+        pillarR.position.set(5.6, 4.5, 0);
+        arch.add(pillarR);
+
+        const roof = new THREE.Mesh(geos.box, mats.caveRock);
+        roof.scale.set(14.5, 2.8, 4.8);
+        roof.position.set(0, 8.2, 0);
+        arch.add(roof);
+
+        // Glowing crystal cluster
+        const crystal = new THREE.Mesh(geos.cone, game.rng() < 0.5 ? mats.crystalBlue : mats.crystalAmber);
+        crystal.scale.set(0.65, 1.8, 0.65);
+        crystal.position.set(game.rng() < 0.5 ? -3.85 : 3.85, 2.8, 0);
+        crystal.rotation.z = crystal.position.x < 0 ? -0.5 : 0.5;
+        arch.add(crystal);
+
+        arch.position.set(0, 0, zPos);
+        scene.add(arch);
+        game.sceneryList.push(arch);
+        return;
+      }
+
+      for (const side of [-1, 1]) {
+        const g = new THREE.Group();
+        const x = side * (6.2 + game.rng() * 5.5);
+
+        if (biomeId === 'jungle') {
+          const trunk = new THREE.Mesh(geos.cyl, mats.wood);
+          trunk.scale.set(0.55, 4.2, 0.55);
+          trunk.position.y = 2.1;
+          trunk.castShadow = true;
+          g.add(trunk);
+
+          const crown = new THREE.Mesh(geos.sphere, mats.leaf);
+          crown.scale.set(2.8, 2.2, 2.8);
+          crown.position.y = 4.6;
+          crown.castShadow = true;
+          g.add(crown);
+        } else if (biomeId === 'desert') {
+          const body = new THREE.Mesh(geos.cyl, mats.cactus);
+          body.scale.set(0.65, 3.6, 0.65);
+          body.position.y = 1.8;
+          body.castShadow = true;
+          g.add(body);
+          const arm = new THREE.Mesh(geos.cyl, mats.cactus);
+          arm.scale.set(0.4, 1.4, 0.4);
+          arm.position.set(side * -0.65, 2.2, 0);
+          arm.rotation.z = side * 0.7;
+          g.add(arm);
+        } else if (biomeId === 'norway') {
+          const trunk = new THREE.Mesh(geos.cyl, mats.wood);
+          trunk.scale.set(0.45, 1.6, 0.45);
+          trunk.position.y = 0.8;
+          g.add(trunk);
+          const pine = new THREE.Mesh(geos.cone, mats.pine);
+          pine.scale.set(2.4, 4.6, 2.4);
+          pine.position.y = 3.5;
+          pine.castShadow = true;
+          g.add(pine);
+          const cap = new THREE.Mesh(geos.cone, mats.snow);
+          cap.scale.set(1.2, 1.8, 1.2);
+          cap.position.y = 5.1;
+          g.add(cap);
+        } else if (biomeId === 'bamboo') {
+          for (let b = 0; b < 3; b++) {
+            const stalk = new THREE.Mesh(geos.cyl, mats.bamboo);
+            stalk.scale.set(0.28, 6.5 + b * 1.2, 0.28);
+            stalk.position.set((b - 1) * 0.55, 3.4, (b - 1) * 0.3);
+            stalk.castShadow = true;
+            g.add(stalk);
+          }
+          if (game.rng() < 0.35) {
+            const lantern = new THREE.Mesh(geos.box, mats.lanternGlow);
+            lantern.scale.set(0.55, 0.65, 0.55);
+            lantern.position.set(-side * 1.2, 1.4, 0);
+            g.add(lantern);
+          }
+        }
+
+        g.position.set(x, 0, zPos);
+        scene.add(g);
+        game.sceneryList.push(g);
+      }
+    }
+
+    function spawnTrackRow(zPos) {
+      const biome = getCurrentBiome();
+      const difficulty = Math.min(1, game.runTime / 110);
+      const roll = game.rng();
+
+      // 1) 3D WATER RIVER WITH STEPPING STONES (~22% outside caves)
+      if (biome.id !== 'cave' && roll < 0.22 + difficulty * 0.06) {
+        const len = 14 + Math.floor(game.rng() * 5);
+        const waterGroup = new THREE.Group();
+        const waterPlane = new THREE.Mesh(new THREE.PlaneGeometry(18, len), mats.water);
+        waterPlane.rotation.x = -Math.PI / 2;
+        waterPlane.position.set(0, 0.04, 0);
+        waterGroup.add(waterPlane);
+
+        const safeLane = Math.floor(game.rng() * 3);
+        const stones = [];
+        const stoneCount = 3;
+        for (let i = 0; i < stoneCount; i++) {
+          const localZ = (len * 0.5) - 2.6 - i * ((len - 4.5) / (stoneCount - 1));
+          const sLane = (i === 1 && difficulty > 0.45 && game.rng() < 0.35)
+            ? (safeLane === 1 ? (game.rng() < 0.5 ? 0 : 2) : 1)
+            : safeLane;
+
+          const stMesh = new THREE.Mesh(geos.stone, mats.stone);
+          stMesh.position.set(LANE_X[sLane], 0.14, localZ);
+          stMesh.receiveShadow = true;
+          waterGroup.add(stMesh);
+
+          const stTop = new THREE.Mesh(geos.stone, mats.stoneTop);
+          stTop.scale.set(0.88, 0.25, 0.88);
+          stTop.position.set(LANE_X[sLane], 0.35, localZ);
+          waterGroup.add(stTop);
+
+          stones.push({ lane: sLane, localZ, radius: 1.55 });
+
+          // Carrot floating over stepping stone
+          const cZ = zPos - len * 0.5 + localZ;
+          game.carrotsList.push({
+            lane: sLane,
+            y: 1.25,
+            z: cZ,
+            collected: false,
+            mesh: createCarrotMesh(LANE_X[sLane], 1.25, cZ)
+          });
+        }
+
+        const centerZ = zPos - len * 0.5;
+        waterGroup.position.set(0, 0, centerZ);
+        scene.add(waterGroup);
+        game.waterZones.push({ mesh: waterGroup, centerZ, halfLen: len * 0.5, stones });
+        return len + 12;
+      }
+
+      // 2) STANDARD 3-LANE OBSTACLE ROW (Always >= 1 open lane)
+      const openLane = Math.floor(game.rng() * 3);
+      for (let lane = 0; lane < 3; lane++) {
+        if (lane === openLane) {
+          if (game.rng() < 0.58) {
+            for (let c = 0; c < 3; c++) {
+              const cz = zPos + 2 - c * 2.6;
+              game.carrotsList.push({
+                lane,
+                y: 0.9,
+                z: cz,
+                collected: false,
+                mesh: createCarrotMesh(LANE_X[lane], 0.9, cz)
+              });
+            }
+          }
+          continue;
+        }
+
+        const tRoll = game.rng();
+        const type = tRoll < 0.44 ? 'tall' : (tRoll < 0.74 ? 'low' : 'overhead');
+        const mesh = createObstacleMesh(type, lane, zPos, biome.id);
+        game.obstacles.push({ type, lane, z: zPos, mesh });
+
+        if (type === 'low' && game.rng() < 0.5) {
+          game.carrotsList.push({
+            lane,
+            y: 2.05,
+            z: zPos,
+            collected: false,
+            mesh: createCarrotMesh(LANE_X[lane], 2.05, zPos)
+          });
+        }
+      }
+
+      return Math.max(13, 21 - difficulty * 5.5 + game.rng() * 4.5);
+    }
+
+    /* =========================================================================
+       12. RUN LIFECYCLE & CLEANUP
+       ========================================================================= */
+    function clearWorldEntities() {
+      for (const o of game.obstacles) scene.remove(o.mesh);
+      for (const c of game.carrotsList) scene.remove(c.mesh);
+      for (const w of game.waterZones) scene.remove(w.mesh);
+      for (const s of game.sceneryList) scene.remove(s);
+      for (const p of game.particles) scene.remove(p.mesh);
+      game.obstacles.length = 0;
+      game.carrotsList.length = 0;
+      game.waterZones.length = 0;
+      game.sceneryList.length = 0;
+      game.particles.length = 0;
+    }
+
+    function populateInitialScenery() {
+      for (let z = 6; z > SPAWN_Z; z -= 9) {
+        spawnSceneryPair(z, 'jungle');
+      }
+    }
+    populateInitialScenery();
+
+    function startNewRun() {
+      clearWorldEntities();
+      game.seed = (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0;
+      game.rng = createPRNG(game.seed);
+      game.runTime = 0;
+      game.distance = 0;
+      game.score = 0;
+      game.carrots = 0;
+      game.baseSpeed = 22;
+      game.speed = 22;
+      game.boostTimer = 0;
+      game.hitStop = 0;
+      game.shakeTrauma = 0;
+
+      game.biomeIndex = 0;
+      game.biomeTimer = 0;
+      game.bannerTimer = 0;
+      biomeBanner.classList.remove('show');
+      auroraGroup.visible = false;
+      snowPoints.visible = false;
+
+      game.introTimer = 1.8;
+      game.koTimer = 0;
+      game.koRoarPlayed = false;
+      game.tigerProgress = 0;
+      game.tigerVisible = true;
+      game.tigerBoostCarrots = 0;
+
+      const p = game.player;
+      p.lane = 1;
+      p.x = 0;
+      p.y = 0;
+      p.vy = 0;
+      p.isJumping = false;
+      p.coyoteTimer = 0;
+      p.jumpBuffer = 0;
+      p.duckBuffer = 0;
+      p.duckTimer = 0;
+      p.squashX = 1;
+      p.squashY = 1;
+      p.onStone = false;
+
+      game.nextRowDist = 18;
+      game.nextSceneryDist = 8;
+
+      populateInitialScenery();
+
+      // Early carrots to trigger initial speed boost vs tiger
+      for (let i = 0; i < 4; i++) {
+        const cz = -24 - i * 3.5;
+        game.carrotsList.push({
+          lane: 1,
+          y: 0.9,
+          z: cz,
+          collected: false,
+          mesh: createCarrotMesh(0, 0.9, cz)
+        });
+      }
+
+      game.mode = STATE.INTRO;
+      titleScreen.classList.remove('active');
+      pauseScreen.classList.remove('active');
+      gameOverScreen.classList.remove('active');
+      hudTop.classList.add('visible');
+      hudBest.textContent = SaveSystem.data.bestScore.toLocaleString();
+      hudScore.textContent = '0';
+      hudCarrots.textContent = '0';
+
+      addTrauma(0.55);
+      SoundEngine.playTigerRoar();
+    }
+
+    function triggerKnockout(reason, isWater) {
+      if (game.mode !== STATE.PLAYING) return;
+      game.mode = STATE.KO_CUTSCENE;
+      game.koTimer = 1.85;
+      game.koReason = reason;
+      game.koRoarPlayed = false;
+      game.hitStop = 0.08;
+      addTrauma(0.85);
+
+      if (isWater) {
+        SoundEngine.playSplash();
+        spawnParticles3D(game.player.x, 0.3, 0, 0x9ef2f5, 20, 1.5);
+      } else {
+        SoundEngine.playCrash();
+        spawnParticles3D(game.player.x, 0.8, 0, 0xfde68a, 14, 1.3);
+      }
+      SaveSystem.recordRun(game.score, game.carrots);
+    }
+
+    /* =========================================================================
+       13. TOUCH SWIPE & KEYBOARD INPUT (WITH INPUT BUFFERING)
+       ========================================================================= */
+    function changeLane(dir) {
+      if (game.mode !== STATE.PLAYING) return;
+      const p = game.player;
+      const next = Math.max(0, Math.min(2, p.lane + dir));
+      if (next !== p.lane) {
+        p.lane = next;
+        p.squashX = 0.82;
+        p.squashY = 1.15;
+        SoundEngine.playLaneWhoosh();
+      }
+    }
+
+    function requestJump() {
+      if (game.mode !== STATE.PLAYING) return;
+      game.player.jumpBuffer = 0.14;
+    }
+
+    function requestDuck() {
+      if (game.mode !== STATE.PLAYING) return;
+      const p = game.player;
+      if (p.isJumping) {
+        p.vy = Math.min(p.vy, -24);
+        p.duckBuffer = 0.16;
+      } else {
+        p.duckTimer = 0.56;
+        p.squashX = 1.28;
+        p.squashY = 0.62;
+        SoundEngine.playSlide();
+        spawnParticles3D(p.x, 0.15, 0.4, 0xd6d3d1, 5, 0.7);
+      }
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchHandled = false;
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 0) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchHandled = false;
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (touchHandled || e.touches.length === 0 || game.mode !== STATE.PLAYING) return;
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 26 || Math.abs(dy) > 26) {
+        touchHandled = true;
+        if (Math.abs(dx) > Math.abs(dy)) changeLane(dx > 0 ? 1 : -1);
+        else if (dy < 0) requestJump();
+        else requestDuck();
+      }
+    }, { passive: true });
+
+    titleScreen.addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      if (game.mode === STATE.TITLE) startNewRun();
+    });
+
+    hudSoundBtn.addEventListener('click', () => SoundEngine.toggleMute());
+    titleSoundBtn.addEventListener('click', () => SoundEngine.toggleMute());
+
+    hudPauseBtn.addEventListener('click', () => {
+      if (game.mode === STATE.PLAYING) {
+        game.mode = STATE.PAUSED;
+        pauseScreen.classList.add('active');
+      }
+    });
+    resumeBtn.addEventListener('click', () => {
+      if (game.mode === STATE.PAUSED) {
+        game.mode = STATE.PLAYING;
+        pauseScreen.classList.remove('active');
+      }
+    });
+    pauseRestartBtn.addEventListener('click', () => startNewRun());
+    playAgainBtn.addEventListener('click', () => startNewRun());
+
+    window.addEventListener('keydown', (e) => {
+      if ((game.mode === STATE.TITLE || game.mode === STATE.GAMEOVER) && (e.code === 'Space' || e.code === 'Enter')) {
+        startNewRun();
+        return;
+      }
+      if (e.code === 'Escape' || e.code === 'KeyP') {
+        if (game.mode === STATE.PLAYING) {
+          game.mode = STATE.PAUSED;
+          pauseScreen.classList.add('active');
+        } else if (game.mode === STATE.PAUSED) {
+          game.mode = STATE.PLAYING;
+          pauseScreen.classList.remove('active');
+        }
+        return;
+      }
+      if (game.mode !== STATE.PLAYING) return;
+      if (e.code === 'ArrowLeft' || e.code === 'KeyA') changeLane(-1);
+      else if (e.code === 'ArrowRight' || e.code === 'KeyD') changeLane(1);
+      else if (e.code === 'ArrowUp' || e.code === 'KeyW' || e.code === 'Space') requestJump();
+      else if (e.code === 'ArrowDown' || e.code === 'KeyS') requestDuck();
+    });
+
+    /* =========================================================================
+       14. FIXED-TIMESTEP 3D SIMULATION UPDATE
+       ========================================================================= */
+    function updateSimulation(dt) {
+      game.time += dt;
+
+      if (game.shakeTrauma > 0) game.shakeTrauma = Math.max(0, game.shakeTrauma - dt * 1.8);
+      if (game.bannerTimer > 0) {
+        game.bannerTimer -= dt;
+        if (game.bannerTimer <= 0) biomeBanner.classList.remove('show');
+      }
+
+      // Smooth biome color & lighting transitions
+      const biome = getCurrentBiome();
+      targetSky.setHex(biome.sky);
+      targetFog.setHex(biome.fog);
+      targetGround.setHex(biome.groundColor);
+      targetTrack.setHex(biome.trackColor);
+      targetWater.setHex(biome.waterColor);
+
+      const lerpRate = Math.min(1, dt * 2.2);
+      scene.background.lerp(targetSky, lerpRate);
+      scene.fog.color.lerp(targetFog, lerpRate);
+      scene.fog.near += (biome.fogNear - scene.fog.near) * lerpRate;
+      scene.fog.far += (biome.fogFar - scene.fog.far) * lerpRate;
+      mats.ground.color.lerp(targetGround, lerpRate);
+      mats.track.color.lerp(targetTrack, lerpRate);
+      mats.water.color.lerp(targetWater, lerpRate);
+      dirLight.intensity += (biome.sunIntensity - dirLight.intensity) * lerpRate;
+
+      // Aurora & Snowfall animation in Norway
+      auroraGroup.visible = biome.id === 'norway';
+      snowPoints.visible = biome.id === 'norway';
+      if (auroraGroup.visible) {
+        for (const r of auroraRibbons) {
+          const pos = r.mesh.geometry.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            pos.setZ(i, Math.sin(x * 0.12 + game.time * 1.4 + r.phase) * 3.2);
+          }
+          pos.needsUpdate = true;
+        }
+        const sPos = snowGeo.attributes.position;
+        for (let i = 0; i < snowCount; i++) {
+          let y = sPos.getY(i) - dt * 5.2;
+          let z = sPos.getZ(i) + dt * (game.mode === STATE.PLAYING ? game.speed * 0.35 : 2);
+          if (y < 0) y = 22;
+          if (z > 12) z = -55;
+          sPos.setY(i, y);
+          sPos.setZ(i, z);
+        }
+        sPos.needsUpdate = true;
+      }
+
+      // Update 3D particles
+      for (let i = game.particles.length - 1; i >= 0; i--) {
+        const pt = game.particles[i];
+        pt.life -= dt;
+        if (pt.life <= 0) {
+          scene.remove(pt.mesh);
+          game.particles.splice(i, 1);
+          continue;
+        }
+        pt.mesh.position.x += pt.vx * dt;
+        pt.mesh.position.y += pt.vy * dt;
+        pt.mesh.position.z += pt.vz * dt;
+        pt.vy -= 14 * dt;
+        pt.mesh.scale.setScalar(Math.max(0.01, pt.life * 1.8));
+      }
+
+      if (game.mode === STATE.TITLE) {
+        game.player.runCycle += dt * 4;
+        updateCharactersVisual(dt);
+        return;
+      }
+      if (game.mode === STATE.PAUSED || game.mode === STATE.GAMEOVER) return;
+      if (game.hitStop > 0) {
+        game.hitStop -= dt;
+        return;
+      }
+
+      // INTRO CUTSCENE
+      if (game.mode === STATE.INTRO) {
+        game.introTimer -= dt;
+        game.player.runCycle += dt * 16;
+        if (game.introTimer <= 0) {
+          game.mode = STATE.PLAYING;
+          showBiomeBanner('JUNGLE');
+        }
+        updateCharactersVisual(dt);
+        return;
+      }
+
+      // KNOCKOUT CUTSCENE
+      if (game.mode === STATE.KO_CUTSCENE) {
+        game.koTimer -= dt;
+        if (game.koTimer < 1.25 && !game.koRoarPlayed) {
+          game.koRoarPlayed = true;
+          addTrauma(0.65);
+          SoundEngine.playTigerRoar();
+        }
+        if (game.koTimer <= 0) {
+          game.mode = STATE.GAMEOVER;
+          hudTop.classList.remove('visible');
+          gameOverReason.textContent = game.koReason;
+          goScore.textContent = Math.floor(game.score).toLocaleString();
+          goCarrots.textContent = game.carrots.toLocaleString();
+          goBest.textContent = SaveSystem.data.bestScore.toLocaleString();
+          gameOverScreen.classList.add('active');
+        }
+        updateCharactersVisual(dt);
+        return;
+      }
+
+      // =======================================================================
+      // PLAYING STATE
+      // =======================================================================
+      game.runTime += dt;
+      game.baseSpeed = Math.min(game.maxSpeed, 22 + game.runTime * 0.22);
+      if (game.boostTimer > 0) game.boostTimer -= dt;
+      game.speed = game.baseSpeed + (game.boostTimer > 0 ? 6.5 : 0);
+
+      const dz = game.speed * dt;
+      game.distance += dz;
+      game.score += dz * 0.85;
+      hudScore.textContent = Math.floor(game.score).toLocaleString();
+      hudCarrots.textContent = game.carrots.toLocaleString();
+
+      // Tiger 30s chase logic
+      if (game.tigerVisible) {
+        const escapeRate = (1 / 30) * (1 + Math.min(2, game.tigerBoostCarrots) * 0.35);
+        game.tigerProgress += escapeRate * dt;
+        if (game.tigerProgress >= 1) {
+          game.tigerProgress = 1;
+          game.tigerVisible = false;
+        }
+      }
+
+      // Biome cycle & Cave Bridge
+      game.biomeTimer += dt;
+      if (game.biomeTimer >= biome.duration) {
+        game.biomeTimer = 0;
+        game.biomeIndex = (game.biomeIndex + 1) % BIOME_CYCLE.length;
+        const nextBiome = getCurrentBiome();
+        if (nextBiome.id === 'cave') SoundEngine.playCaveEcho();
+        else showBiomeBanner(nextBiome.name);
+      }
+
+      // Player Physics (with coyote time & input buffering)
+      const p = game.player;
+      const targetX = LANE_X[p.lane];
+      p.x += (targetX - p.x) * Math.min(1, dt * 16);
+      p.squashX += (1 - p.squashX) * Math.min(1, dt * 12);
+      p.squashY += (1 - p.squashY) * Math.min(1, dt * 12);
+      p.runCycle += dt * (game.speed * 0.65);
+
+      if (p.duckTimer > 0) p.duckTimer = Math.max(0, p.duckTimer - dt);
+      if (p.jumpBuffer > 0) p.jumpBuffer = Math.max(0, p.jumpBuffer - dt);
+      if (p.duckBuffer > 0) p.duckBuffer = Math.max(0, p.duckBuffer - dt);
+
+      if (!p.isJumping) p.coyoteTimer = 0.1;
+      else p.coyoteTimer = Math.max(0, p.coyoteTimer - dt);
+
+      if (p.jumpBuffer > 0 && p.coyoteTimer > 0) {
+        p.isJumping = true;
+        p.coyoteTimer = 0;
+        p.jumpBuffer = 0;
+        p.duckTimer = 0;
+        p.vy = 13.8;
+        p.squashX = 0.78;
+        p.squashY = 1.28;
+        SoundEngine.playHop();
+        spawnParticles3D(p.x, 0.15, 0.2, 0xd6d3d1, 5, 0.6);
+      }
+
+      if (p.isJumping) {
+        p.y += p.vy * dt;
+        p.vy -= 36 * dt;
+        if (p.y <= 0) {
+          p.y = 0;
+          p.vy = 0;
+          p.isJumping = false;
+          p.squashX = 1.24;
+          p.squashY = 0.78;
+          if (p.duckBuffer > 0) {
+            p.duckBuffer = 0;
+            requestDuck();
+          }
+        }
+      }
+
+      // Spawn scenery & track rows
+      game.nextSceneryDist -= dz;
+      if (game.nextSceneryDist <= 0) {
+        spawnSceneryPair(SPAWN_Z, biome.id);
+        game.nextSceneryDist = biome.id === 'cave' ? 4.6 : 8.5;
+      }
+
+      game.nextRowDist -= dz;
+      if (game.nextRowDist <= 0) {
+        game.nextRowDist = spawnTrackRow(SPAWN_Z);
+      }
+
+      // Move scenery
+      for (let i = game.sceneryList.length - 1; i >= 0; i--) {
+        const s = game.sceneryList[i];
+        s.position.z += dz;
+        if (s.position.z > DESPAWN_Z) {
+          scene.remove(s);
+          game.sceneryList.splice(i, 1);
+        }
+      }
+
+      // Move & check Water + Stepping Stones
+      let inWater = false;
+      let onStone = false;
+      for (let i = game.waterZones.length - 1; i >= 0; i--) {
+        const wz = game.waterZones[i];
+        wz.centerZ += dz;
+        wz.mesh.position.z = wz.centerZ;
+
+        if (0 > wz.centerZ - wz.halfLen + 0.6 && 0 < wz.centerZ + wz.halfLen - 0.6) {
+          inWater = true;
+          for (const st of wz.stones) {
+            const stWorldZ = wz.centerZ + st.localZ;
+            if (Math.abs(stWorldZ) < st.radius && Math.abs(p.x - LANE_X[st.lane]) < 1.18) {
+              onStone = true;
+              break;
+            }
+          }
+        }
+        if (wz.centerZ - wz.halfLen > DESPAWN_Z) {
+          scene.remove(wz.mesh);
+          game.waterZones.splice(i, 1);
+        }
+      }
+
+      if (inWater && p.y < 0.25) {
+        if (onStone) {
+          if (!p.onStone) {
+            p.onStone = true;
+            SoundEngine.playStoneStep();
+            spawnParticles3D(p.x, 0.2, 0, 0x9ef2f5, 5, 0.5);
+          }
+        } else {
+          triggerKnockout('Fell into the wild river', true);
+          return;
+        }
+      } else {
+        p.onStone = false;
+      }
+
+      // Move & check Carrots
+      for (let i = game.carrotsList.length - 1; i >= 0; i--) {
+        const c = game.carrotsList[i];
+        c.z += dz;
+        c.mesh.position.z = c.z;
+        c.mesh.rotation.y += dt * 3.2;
+        c.mesh.position.y = c.y + Math.sin(game.time * 5 + c.z * 0.4) * 0.14;
+
+        if (!c.collected && Math.abs(c.z) < 1.25 && Math.abs(LANE_X[c.lane] - p.x) < 1.15 && Math.abs(c.y - (p.y + 0.85)) < 1.2) {
+          c.collected = true;
+          game.carrots += 1;
+          game.score += 25;
+          SoundEngine.playCarrot();
+          spawnParticles3D(LANE_X[c.lane], c.y, 0, 0xff9436, 8, 0.9);
+          if (game.tigerVisible && game.tigerBoostCarrots < 2) {
+            game.tigerBoostCarrots += 1;
+            game.boostTimer = 2.2;
+          }
+        }
+        if (c.collected || c.z > DESPAWN_Z) {
+          scene.remove(c.mesh);
+          game.carrotsList.splice(i, 1);
+        }
+      }
+
+      // Move & check Obstacles
+      for (let i = game.obstacles.length - 1; i >= 0; i--) {
+        const ob = game.obstacles[i];
+        ob.z += dz;
+        ob.mesh.position.z = ob.z;
+
+        if (Math.abs(ob.z) < 1.05 && Math.abs(LANE_X[ob.lane] - p.x) < 1.05) {
+          if (ob.type === 'tall') {
+            triggerKnockout('Crashed into a wild obstacle', false);
+            return;
+          } else if (ob.type === 'low' && p.y < 0.88) {
+            triggerKnockout('Tripped over a trail barrier', false);
+            return;
+          } else if (ob.type === 'overhead' && p.duckTimer <= 0 && p.y < 2.2) {
+            triggerKnockout('Hit an overhead branch', false);
+            return;
+          }
+        }
+        if (ob.z > DESPAWN_Z) {
+          scene.remove(ob.mesh);
+          game.obstacles.splice(i, 1);
+        }
+      }
+
+      updateCharactersVisual(dt);
+    }
+
+    function updateCharactersVisual(dt) {
+      const p = game.player;
+      const isDucking = p.duckTimer > 0;
+      const isPanicked = game.mode === STATE.KO_CUTSCENE || game.mode === STATE.GAMEOVER;
+
+      // Rabbit position & animation
+      const bounce = p.isJumping || isPanicked ? 0 : Math.abs(Math.sin(p.runCycle)) * 0.22;
+      rabbit.root.position.set(p.x + (isPanicked ? (Math.random() - 0.5) * 0.09 : 0), p.y + bounce, 0);
+      rabbit.bodyGroup.scale.set(p.squashX, isDucking ? 0.52 : p.squashY, isDucking ? 1.25 : 1);
+
+      // Ears flop back while running, flatten when tensed
+      const earTilt = isPanicked ? 1.15 : (0.35 + Math.sin(p.runCycle) * 0.16);
+      rabbit.ears[0].rotation.x = earTilt;
+      rabbit.ears[1].rotation.x = earTilt;
+
+      // Legs swing
+      const swing = isPanicked ? 0 : Math.sin(p.runCycle) * 0.35;
+      rabbit.legs[0].position.z = 0.22 + swing;
+      rabbit.legs[1].position.z = 0.22 - swing;
+      rabbit.legs[2].position.z = -0.28 - swing;
+      rabbit.legs[3].position.z = -0.28 + swing;
+
+      // Tiger positioning & roar animation
+      let showTiger = false;
+      let tigerZ = 4.6;
+      let roarAmt = 0;
+
+      if (game.mode === STATE.TITLE) {
+        showTiger = false;
+      } else if (game.mode === STATE.INTRO) {
+        showTiger = true;
+        const t = 1 - game.introTimer / 1.8;
+        tigerZ = 8.5 - Math.min(1, t * 2.2) * 3.8;
+        roarAmt = t < 0.5 ? Math.sin(t * Math.PI * 2) : 0;
+      } else if (game.mode === STATE.PLAYING && game.tigerVisible) {
+        showTiger = true;
+        tigerZ = 4.5 + game.tigerProgress * 9.5;
+      } else if (game.mode === STATE.KO_CUTSCENE || game.mode === STATE.GAMEOVER) {
+        showTiger = true;
+        const t = game.mode === STATE.GAMEOVER ? 1 : 1 - game.koTimer / 1.85;
+        tigerZ = 10.5 - Math.min(1, t * 1.45) * 6.8;
+        roarAmt = (t > 0.32 && t < 0.85) ? Math.sin(((t - 0.32) / 0.53) * Math.PI) : 0;
+      }
+
+      tiger.root.visible = showTiger;
+      if (showTiger) {
+        const gallop = Math.abs(Math.sin(game.time * 13)) * 0.32;
+        tiger.root.position.set(p.x * 0.65, gallop, tigerZ);
+        tiger.jaw.rotation.x = roarAmt * 0.55;
+        tiger.ringMat.opacity = roarAmt * 0.75;
+        tiger.roarRing.scale.setScalar(1 + roarAmt * 2.4);
+
+        const tSwing = Math.sin(game.time * 13) * 0.45;
+        tiger.legs[0].position.z = -0.78 + tSwing;
+        tiger.legs[1].position.z = -0.78 - tSwing;
+        tiger.legs[2].position.z = 0.78 - tSwing;
+        tiger.legs[3].position.z = 0.78 + tSwing;
+      }
+
+      // Dynamic 3D Chase Camera
+      let targetCamX = p.x * 0.55;
+      let targetCamY = 4.2 + p.y * 0.32;
+      let targetCamZ = 8.0;
+      let lookX = p.x * 0.4;
+      let lookY = 1.4 + p.y * 0.25;
+      let lookZ = -10;
+
+      if (game.mode === STATE.KO_CUTSCENE || game.mode === STATE.GAMEOVER) {
+        // Dramatic angled camera framing tensed rabbit & roaring tiger
+        targetCamX = p.x + 3.2;
+        targetCamY = 2.6;
+        targetCamZ = -3.8;
+        lookX = p.x;
+        lookY = 1.1;
+        lookZ = 2.2;
+      }
+
+      camera.position.x += (targetCamX - camera.position.x) * Math.min(1, dt * 8);
+      camera.position.y += (targetCamY - camera.position.y) * Math.min(1, dt * 8);
+      camera.position.z += (targetCamZ - camera.position.z) * Math.min(1, dt * 6);
+
+      if (game.shakeTrauma > 0) {
+        const mag = game.shakeTrauma * game.shakeTrauma * 0.45;
+        camera.position.x += (Math.random() - 0.5) * mag;
+        camera.position.y += (Math.random() - 0.5) * mag;
+      }
+
+      const targetFov = game.mode === STATE.PLAYING ? 62 + (game.speed - 22) * 0.35 : 60;
+      camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 4);
+      camera.updateProjectionMatrix();
+      camera.lookAt(lookX, lookY, lookZ);
+    }
+
+    /* =========================================================================
+       15. MAIN FIXED-TIMESTEP GAME LOOP
+       ========================================================================= */
+    titleBest.textContent = SaveSystem.data.bestScore.toLocaleString();
+
+    let lastTime = performance.now();
+    let accumulator = 0;
+
+    function loop(now) {
+      const frameDt = Math.min(0.1, (now - lastTime) / 1000);
+      lastTime = now;
+      accumulator += frameDt;
+
+      let steps = 0;
+      while (accumulator >= FIXED_DT && steps < MAX_FRAME_STEPS) {
+        updateSimulation(FIXED_DT);
+        accumulator -= FIXED_DT;
+        steps++;
+      }
+
+      renderer.render(scene, camera);
+      requestAnimationFrame(loop);
+    }
+
+    window.onload = () => {
+      resizeRenderer();
+      requestAnimationFrame(loop);
+    };
+  </script>
+</body>
+</html>
